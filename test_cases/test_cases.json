@@ -1,0 +1,32 @@
+[
+  {
+    "id": "q1",
+    "question": "Acme Yazilim'in CEO'su kimdir?",
+    "expected_answer": "Acme Yazilim'in kurucusu ve CEO'su Elif Demir'dir.",
+    "expected_sources": ["sirket_bilgileri.txt"]
+  },
+  {
+    "id": "q2",
+    "question": "Acme Yazilim hangi sehirde kuruldu?",
+    "expected_answer": "Acme Yazilim 2015 yilinda Istanbul'da kuruldu.",
+    "expected_sources": ["sirket_bilgileri.txt"]
+  },
+  {
+    "id": "q3",
+    "question": "AcmeBooks 3.0 surumunde hangi yeni ozellik eklendi?",
+    "expected_answer": "AcmeBooks 3.0 surumunde yapay zeka destekli fatura tanima ozelligi eklendi.",
+    "expected_sources": ["urun_notlari.txt"]
+  },
+  {
+    "id": "q4",
+    "question": "AcmeBooks hangi dilleri destekler?",
+    "expected_answer": "AcmeBooks Turkce, Ingilizce ve Almanca dillerini destekler.",
+    "expected_sources": ["urun_notlari.txt"]
+  },
+  {
+    "id": "q5",
+    "question": "Sirketin 2023 yilindaki yillik geliri nedir?",
+    "expected_answer": "Sirketin yillik geliri 2023 sonu itibariyle 40 milyon dolari asmistir.",
+    "expected_sources": ["sirket_bilgileri.txt"]
+  }
+]
