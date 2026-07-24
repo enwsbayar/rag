@@ -1,0 +1,155 @@
+[
+  {
+    "run_id": "rag-platform-baseline",
+    "timestamp": "2026-07-24T12:11:44.880031+00:00",
+    "config": {
+      "ingestion_method": "discovery(gitignore+security-filter)+incremental-hash",
+      "parsing_method": "pdfplumber(pdf)/python-docx(docx)/tree-sitter(code)/text(md-aware)",
+      "chunking_method": "text=recursive(800/100),code=tree-sitter-ast(max200lines)",
+      "embedding_method": "code=all-minilm,doc=nomic-embed-text",
+      "indexing_method": "qdrant(code_chunks+doc_chunks)",
+      "retriever_method": "cosine-topk=8",
+      "llm_method": "qwen2.5-coder:3b",
+      "extra": {
+        "ollama_embed_host": "http://localhost:11434",
+        "ollama_llm_host": "http://localhost:11434",
+        "source_types_filter": null
+      }
+    },
+    "num_test_cases": 5,
+    "answer_accuracy": 0.9481,
+    "answer_accuracy_pct": "94.8%",
+    "retrieval_accuracy": 1.0,
+    "avg_precision_at_k": 0.5,
+    "avg_mrr": 1.0,
+    "llm_judge_accuracy": 0.88,
+    "faithfulness_accuracy": 0.74,
+    "results": [
+      {
+        "id": "q1",
+        "question": "Acme Yazilim'in CEO'su kimdir?",
+        "expected_answer": "Acme Yazilim'in kurucusu ve CEO'su Elif Demir'dir.",
+        "actual_answer": "Acme Yazilim'in CEO'su Elif Demir'dir.",
+        "answer_score": 0.9615,
+        "answer_correct": true,
+        "expected_sources": [
+          "sirket_bilgileri.txt"
+        ],
+        "retrieved_sources": [
+          "sirket_bilgileri.txt",
+          "urun_notlari.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is partially correct, as it only mentions the CEO's name (Elif Demir) without specifying that she is also the founder of Acme Yazilim.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially correct as Elif Demir is mentioned as the founder and CEO of Acme Yazilim in one of the source texts, but it does not explicitly state that she is the current CEO."
+      },
+      {
+        "id": "q2",
+        "question": "Acme Yazilim hangi sehirde kuruldu?",
+        "expected_answer": "Acme Yazilim 2015 yilinda Istanbul'da kuruldu.",
+        "actual_answer": "Acme Yazilim A.S. 2015 yılında Istanbul'da kuruldu.",
+        "answer_score": 0.958,
+        "answer_correct": true,
+        "expected_sources": [
+          "sirket_bilgileri.txt"
+        ],
+        "retrieved_sources": [
+          "sirket_bilgileri.txt",
+          "urun_notlari.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The generated answer mostly matches the expected answer, but includes an extra detail (A.S.) which is not present in the expected answer.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially supported by the given sources as it mentions the founding year and location of Acme Yazilim A.S., but does not provide the exact information about the company's founder and CEO."
+      },
+      {
+        "id": "q3",
+        "question": "AcmeBooks 3.0 surumunde hangi yeni ozellik eklendi?",
+        "expected_answer": "AcmeBooks 3.0 surumunde yapay zeka destekli fatura tanima ozelligi eklendi.",
+        "actual_answer": "AcmeBooks 3.0 surumunde yapay zeka destekli fatura tanima ozelligi eklendi.",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "urun_notlari.txt"
+        ],
+        "retrieved_sources": [
+          "urun_notlari.txt",
+          "sirket_bilgileri.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The provided answer matches the expected answer word-for-word.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The generated answer is partially supported by the provided sources. The text mentions AcmeBooks 3.0 and its features, but it does not explicitly state that AI-powered invoice recognition was added in this version."
+      },
+      {
+        "id": "q4",
+        "question": "AcmeBooks hangi dilleri destekler?",
+        "expected_answer": "AcmeBooks Turkce, Ingilizce ve Almanca dillerini destekler.",
+        "actual_answer": "AcmeBooks, Turkce, Ingilizce ve Almanca dillerini destekler.",
+        "answer_score": 0.9874,
+        "answer_correct": true,
+        "expected_sources": [
+          "urun_notlari.txt"
+        ],
+        "retrieved_sources": [
+          "urun_notlari.txt",
+          "sirket_bilgileri.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected format and correctly states that AcmeBooks supports Turkish, English, and German languages.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer only mentions the languages supported by AcmeBooks, but does not provide information on whether it supports other features or integrations."
+      },
+      {
+        "id": "q5",
+        "question": "Sirketin 2023 yilindaki yillik geliri nedir?",
+        "expected_answer": "Sirketin yillik geliri 2023 sonu itibariyle 40 milyon dolari asmistir.",
+        "actual_answer": "Acme Yazilim'in 2023 yilindaki yillik geliri, veri üzerinden belirtildiği gibi 40 milyon dolari asmıştır.",
+        "answer_score": 0.8335,
+        "answer_correct": true,
+        "expected_sources": [
+          "sirket_bilgileri.txt"
+        ],
+        "retrieved_sources": [
+          "sirket_bilgileri.txt",
+          "urun_notlari.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.5,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, but lacks specific details and context.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially supported by the given sources, as it mentions Acme Yazilim's annual revenue in 2023 as 40 million dollars, but this information does not appear in any of the provided texts."
+      }
+    ]
+  }
+]
