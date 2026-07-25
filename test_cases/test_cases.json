@@ -2,31 +2,375 @@
   {
     "id": "q1",
     "question": "Acme Yazilim'in CEO'su kimdir?",
-    "expected_answer": "Acme Yazilim'in kurucusu ve CEO'su Elif Demir'dir.",
+    "expected_answer": "CEO'su Elif Demir'dir.",
     "expected_sources": ["sirket_bilgileri.txt"]
   },
   {
     "id": "q2",
-    "question": "Acme Yazilim hangi sehirde kuruldu?",
-    "expected_answer": "Acme Yazilim 2015 yilinda Istanbul'da kuruldu.",
+    "question": "Acme Yazilim hangi yil ve hangi sehirde kuruldu?",
+    "expected_answer": "2015 yilinda Istanbul'da kuruldu.",
     "expected_sources": ["sirket_bilgileri.txt"]
   },
   {
     "id": "q3",
-    "question": "AcmeBooks 3.0 surumunde hangi yeni ozellik eklendi?",
-    "expected_answer": "AcmeBooks 3.0 surumunde yapay zeka destekli fatura tanima ozelligi eklendi.",
-    "expected_sources": ["urun_notlari.txt"]
+    "question": "Acme Yazilim'in 2024 yilindaki yillik geliri nedir?",
+    "expected_answer": "58 milyon dolari asmistir.",
+    "expected_sources": ["sirket_bilgileri.txt"]
   },
   {
     "id": "q4",
-    "question": "AcmeBooks hangi dilleri destekler?",
-    "expected_answer": "AcmeBooks Turkce, Ingilizce ve Almanca dillerini destekler.",
+    "question": "Acme Yazilim'in Seri B yatirim turu ne kadardi ve kim liderlik etti?",
+    "expected_answer": "25 milyon dolar, Bosphorus Ventures liderliginde.",
+    "expected_sources": ["sirket_bilgileri.txt"]
+  },
+
+  {
+    "id": "q5",
+    "question": "AcmeBooks 3.0 ne zaman yayinlandi ve hangi ozellik eklendi?",
+    "expected_answer": "Ocak 2024'te yayinlandi, yapay zeka destekli fatura tanima eklendi.",
     "expected_sources": ["urun_notlari.txt"]
   },
   {
-    "id": "q5",
-    "question": "Sirketin 2023 yilindaki yillik geliri nedir?",
-    "expected_answer": "Sirketin yillik geliri 2023 sonu itibariyle 40 milyon dolari asmistir.",
-    "expected_sources": ["sirket_bilgileri.txt"]
+    "id": "q6",
+    "question": "AcmeBooks'un fiyatlandirma paketleri nelerdir?",
+    "expected_answer": "Starter 29 dolar, Professional 79 dolar, Enterprise ozel fiyatlandirma.",
+    "expected_sources": ["urun_notlari.txt"]
+  },
+  {
+    "id": "q7",
+    "question": "AcmePay'in islem basina komisyon orani nedir?",
+    "expected_answer": "Yuzde 1.9 artı 0.30 dolar.",
+    "expected_sources": ["urun_notlari.txt"]
+  },
+  {
+    "id": "q8",
+    "question": "AcmeCRM hangi yil piyasaya surulmustur?",
+    "expected_answer": "2023 yilinda piyasaya surulmustur.",
+    "expected_sources": ["urun_notlari.txt"]
+  },
+
+  {
+    "id": "q9",
+    "question": "Sifreler icin minimum uzunluk kurali nedir?",
+    "expected_answer": "En az 12 karakter, buyuk/kucuk harf, rakam ve ozel karakter icermeli.",
+    "expected_sources": ["guvenlik_politikasi.txt"]
+  },
+  {
+    "id": "q10",
+    "question": "Yonetici hesaplari icin 2FA ne zamandan beri zorunlu?",
+    "expected_answer": "2023 yilindan itibaren zorunlu.",
+    "expected_sources": ["guvenlik_politikasi.txt"]
+  },
+  {
+    "id": "q11",
+    "question": "Musteri verileri hesap kapatildiktan sonra ne kadar sure saklanir?",
+    "expected_answer": "7 yil boyunca saklanir.",
+    "expected_sources": ["guvenlik_politikasi.txt"]
+  },
+  {
+    "id": "q12",
+    "question": "Bir guvenlik ihlalinde musteriler kac saat icinde bilgilendirilir?",
+    "expected_answer": "72 saat icinde bilgilendirilir.",
+    "expected_sources": ["guvenlik_politikasi.txt"]
+  },
+
+  {
+    "id": "q13",
+    "question": "AcmeBooks hangi tarayicilarda calisir?",
+    "expected_answer": "Chrome, Firefox, Edge ve Safari'de calisir.",
+    "expected_sources": ["kullanim_kilavuzu.pdf"]
+  },
+  {
+    "id": "q14",
+    "question": "Yeni fatura olusturmak icin klavye kisayolu nedir?",
+    "expected_answer": "Ctrl+N kisayolu kullanilir.",
+    "expected_sources": ["kullanim_kilavuzu.pdf"]
+  },
+  {
+    "id": "q15",
+    "question": "AcmeBooks'ta kac farkli odeme yontemiyle odeme alinabilir?",
+    "expected_answer": "3 yontemle: kredi karti, banka havalesi, QR kod.",
+    "expected_sources": ["kullanim_kilavuzu.pdf"]
+  },
+  {
+    "id": "q16",
+    "question": "AcmeBooks icin onerilen minimum ekran cozunurlugu nedir?",
+    "expected_answer": "1280x720.",
+    "expected_sources": ["kullanim_kilavuzu.pdf"]
+  },
+
+  {
+    "id": "q17",
+    "question": "SLA'ya gore Professional ve Enterprise paketlerinde uptime taahhudu nedir?",
+    "expected_answer": "Yuzde 99.9 calisma suresi taahhut edilir.",
+    "expected_sources": ["sla_sozlesmesi.pdf"]
+  },
+  {
+    "id": "q18",
+    "question": "SLA'ya gore P1 (kritik) onceligin yanit suresi nedir?",
+    "expected_answer": "1 saat.",
+    "expected_sources": ["sla_sozlesmesi.pdf"]
+  },
+  {
+    "id": "q19",
+    "question": "SLA'ya gore P2 (yuksek) onceligin yanit suresi nedir?",
+    "expected_answer": "4 saat.",
+    "expected_sources": ["sla_sozlesmesi.pdf"]
+  },
+  {
+    "id": "q20",
+    "question": "SLA'ya gore bir aydaki maksimum kredi iadesi nedir?",
+    "expected_answer": "Aylik ucretin en fazla yuzde 30'u.",
+    "expected_sources": ["sla_sozlesmesi.pdf"]
+  },
+
+  {
+    "id": "q21",
+    "question": "2024 yillik raporuna gore net kar ne kadardir?",
+    "expected_answer": "9.4 milyon dolar.",
+    "expected_sources": ["sirket_raporu.pdf"]
+  },
+  {
+    "id": "q22",
+    "question": "2024 yilinda aktif musteri sayisi kactir?",
+    "expected_answer": "6800.",
+    "expected_sources": ["sirket_raporu.pdf"]
+  },
+  {
+    "id": "q23",
+    "question": "2025 icin hedeflenen aktif musteri sayisi kactir?",
+    "expected_answer": "10.000.",
+    "expected_sources": ["sirket_raporu.pdf"]
+  },
+  {
+    "id": "q24",
+    "question": "2025 icin hangi yeni pazara girme hedefi var?",
+    "expected_answer": "Fransa pazarina girme hedefi var.",
+    "expected_sources": ["sirket_raporu.pdf"]
+  },
+
+  {
+    "id": "q25",
+    "question": "Ilk yil bir calisanin ucretli yillik izin hakki kac gundur?",
+    "expected_answer": "14 gun.",
+    "expected_sources": ["ik_politikasi.docx"]
+  },
+  {
+    "id": "q26",
+    "question": "5 yil sonra ucretli yillik izin hakki kac gune cikar?",
+    "expected_answer": "20 gune cikar.",
+    "expected_sources": ["ik_politikasi.docx"]
+  },
+  {
+    "id": "q27",
+    "question": "Hibrit calisma politikasina gore haftada en az kac gun ofiste olunmali?",
+    "expected_answer": "En az 2 gun.",
+    "expected_sources": ["ik_politikasi.docx"]
+  },
+  {
+    "id": "q28",
+    "question": "Dogum izninde annelere ve babalara kac gun izin verilir?",
+    "expected_answer": "Annelere 16 hafta, babalara 5 gun.",
+    "expected_sources": ["ik_politikasi.docx"]
+  },
+
+  {
+    "id": "q29",
+    "question": "Acme API'sinin temel adresi (base URL) nedir?",
+    "expected_answer": "https://api.acmeyazilim.com/v1",
+    "expected_sources": ["api_rehberi.docx"]
+  },
+  {
+    "id": "q30",
+    "question": "Acme API'sinde kimlik dogrulama hangi yontemlerle yapilir?",
+    "expected_answer": "X-Acme-Key header'i veya OAuth2 client_credentials ile.",
+    "expected_sources": ["api_rehberi.docx"]
+  },
+  {
+    "id": "q31",
+    "question": "Acme API'sinin dakikalik istek limiti nedir?",
+    "expected_answer": "Dakikada 120 istek.",
+    "expected_sources": ["api_rehberi.docx"]
+  },
+  {
+    "id": "q32",
+    "question": "Acme API'sinde hangi webhook olaylarina ornek verilebilir?",
+    "expected_answer": "invoice.created ve payment.completed.",
+    "expected_sources": ["api_rehberi.docx"]
+  },
+
+  {
+    "id": "q33",
+    "question": "Abonelik iptali ne zaman gecerli olur?",
+    "expected_answer": "Mevcut fatura doneminin sonunda gecerli olur.",
+    "expected_sources": ["sss.docx"]
+  },
+  {
+    "id": "q34",
+    "question": "Iade politikasina gore ilk kac gun icinde tam iade yapilir?",
+    "expected_answer": "Ilk 14 gun icinde.",
+    "expected_sources": ["sss.docx"]
+  },
+  {
+    "id": "q35",
+    "question": "Telefon destegi hangi pakette sunulur?",
+    "expected_answer": "Sadece Enterprise pakette.",
+    "expected_sources": ["sss.docx"]
+  },
+  {
+    "id": "q36",
+    "question": "Ucretsiz deneme suresi kac gundur?",
+    "expected_answer": "14 gun.",
+    "expected_sources": ["sss.docx"]
+  },
+
+  {
+    "id": "q37",
+    "question": "fatura_hesaplama.py'de DEFAULT_VAT_RATE degeri kactir?",
+    "expected_answer": "0.20 (yuzde 20).",
+    "expected_sources": ["fatura_hesaplama.py"]
+  },
+  {
+    "id": "q38",
+    "question": "calculate_vat fonksiyonu ne hesaplar?",
+    "expected_answer": "Verilen tutar uzerinden KDV miktarini hesaplar.",
+    "expected_sources": ["fatura_hesaplama.py"]
+  },
+  {
+    "id": "q39",
+    "question": "apply_discount fonksiyonu ne yapar?",
+    "expected_answer": "Tutara yuzdesel indirim uygular.",
+    "expected_sources": ["fatura_hesaplama.py"]
+  },
+  {
+    "id": "q40",
+    "question": "generate_invoice_number fonksiyonu hangi formatta fatura numarasi uretir?",
+    "expected_answer": "AB-<musteri_id>-<6 haneli sira no> formatinda.",
+    "expected_sources": ["fatura_hesaplama.py"]
+  },
+
+  {
+    "id": "q41",
+    "question": "odeme_isleme.c'de TRANSACTION_FEE_PERCENT degeri kactir?",
+    "expected_answer": "1.9",
+    "expected_sources": ["odeme_isleme.c"]
+  },
+  {
+    "id": "q42",
+    "question": "odeme_isleme.c'de TRANSACTION_FEE_FIXED_CENTS degeri kactir?",
+    "expected_answer": "30",
+    "expected_sources": ["odeme_isleme.c"]
+  },
+  {
+    "id": "q43",
+    "question": "calculate_transaction_fee_cents fonksiyonu ne hesaplar?",
+    "expected_answer": "Islem tutari uzerinden AcmePay komisyonunu hesaplar.",
+    "expected_sources": ["odeme_isleme.c"]
+  },
+  {
+    "id": "q44",
+    "question": "is_supported_payment_method fonksiyonuna gore hangi odeme yontemleri destekleniyor?",
+    "expected_answer": "credit_card, bank_transfer ve qr_code.",
+    "expected_sources": ["odeme_isleme.c"]
+  },
+
+  {
+    "id": "q45",
+    "question": "musteri_dogrulama.js'deki validateEmail fonksiyonu ne kontrol eder?",
+    "expected_answer": "E-posta adresinin basit formatinin gecerli olup olmadigini kontrol eder.",
+    "expected_sources": ["musteri_dogrulama.js"]
+  },
+  {
+    "id": "q46",
+    "question": "loyaltyTier fonksiyonuna gore 5000 dolar ve uzeri harcayan musteri hangi seviyededir?",
+    "expected_answer": "platinum seviyesindedir.",
+    "expected_sources": ["musteri_dogrulama.js"]
+  },
+  {
+    "id": "q47",
+    "question": "loyaltyTier fonksiyonuna gore 1000 dolarin altinda harcayan musteri hangi seviyededir?",
+    "expected_answer": "standard seviyesindedir.",
+    "expected_sources": ["musteri_dogrulama.js"]
+  },
+  {
+    "id": "q48",
+    "question": "loyaltyTier fonksiyonunda gold seviyesi hangi harcama araligina karsilik gelir?",
+    "expected_answer": "1000 ile 5000 dolar arasi.",
+    "expected_sources": ["musteri_dogrulama.js"]
+  },
+
+  {
+    "id": "q49",
+    "question": "app_config.yaml'a gore oturum (session) zaman asimi kac dakikadir?",
+    "expected_answer": "30 dakika.",
+    "expected_sources": ["app_config.yaml"]
+  },
+  {
+    "id": "q50",
+    "question": "app_config.yaml'a gore maksimum dosya yukleme boyutu nedir?",
+    "expected_answer": "25 MB.",
+    "expected_sources": ["app_config.yaml"]
+  },
+  {
+    "id": "q51",
+    "question": "app_config.yaml'a gore dakikalik istek limiti nedir?",
+    "expected_answer": "120 istek.",
+    "expected_sources": ["app_config.yaml"]
+  },
+  {
+    "id": "q52",
+    "question": "app_config.yaml'a gore varsayilan dil (locale) nedir?",
+    "expected_answer": "tr-TR.",
+    "expected_sources": ["app_config.yaml"]
+  },
+
+  {
+    "id": "q53",
+    "question": "fiyatlandirma.json'a gore odeme ne zaman hesaba gecer (payout schedule)?",
+    "expected_answer": "T+2 is gunu sonra.",
+    "expected_sources": ["fiyatlandirma.json"]
+  },
+  {
+    "id": "q54",
+    "question": "fiyatlandirma.json'a gore minimum odeme cekim tutari nedir?",
+    "expected_answer": "25 dolar.",
+    "expected_sources": ["fiyatlandirma.json"]
+  },
+  {
+    "id": "q55",
+    "question": "fiyatlandirma.json'a gore growth katmaninin islem ucreti yuzdesi nedir?",
+    "expected_answer": "Yuzde 1.7.",
+    "expected_sources": ["fiyatlandirma.json"]
+  },
+  {
+    "id": "q56",
+    "question": "fiyatlandirma.json'a gore scale katmaninin islem ucreti yuzdesi nedir?",
+    "expected_answer": "Yuzde 1.5.",
+    "expected_sources": ["fiyatlandirma.json"]
+  },
+
+  {
+    "id": "q57",
+    "question": "ozellik_bayraklari.json'a gore multi_currency ozelligi aktif mi?",
+    "expected_answer": "Hayir, aktif degil (false).",
+    "expected_sources": ["ozellik_bayraklari.json"]
+  },
+  {
+    "id": "q58",
+    "question": "ozellik_bayraklari.json'a gore qr_code_payment ozelligi aktif mi?",
+    "expected_answer": "Evet, aktif (true).",
+    "expected_sources": ["ozellik_bayraklari.json"]
+  },
+  {
+    "id": "q59",
+    "question": "ozellik_bayraklari.json'daki beta_features listesinde neler var?",
+    "expected_answer": "multi_currency ve advanced_reporting.",
+    "expected_sources": ["ozellik_bayraklari.json"]
+  },
+  {
+    "id": "q60",
+    "question": "ozellik_bayraklari.json'a gore ai_invoice_recognition ozelligi aktif mi?",
+    "expected_answer": "Evet, aktif (true).",
+    "expected_sources": ["ozellik_bayraklari.json"]
   }
 ]

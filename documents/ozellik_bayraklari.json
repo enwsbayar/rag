@@ -1,0 +1,7 @@
+{
+  "ai_invoice_recognition": true,
+  "bank_reconciliation": true,
+  "multi_currency": false,
+  "qr_code_payment": true,
+  "beta_features": ["multi_currency", "advanced_reporting"]
+}

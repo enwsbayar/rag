@@ -1,0 +1,12 @@
+Acme Yazilim tum hesaplar icin guvenlik kurallari uygular. Sifreler en az 12
+karakter uzunlugunda olmali, buyuk harf, kucuk harf, rakam ve ozel karakter
+icermelidir.
+
+Yonetici hesaplari icin iki faktorlu dogrulama (2FA) 2023 yilindan itibaren
+zorunludur.
+
+Musteri verileri hesap kapatildiktan sonra 7 yil boyunca saklanir, sonra
+kalici olarak silinir.
+
+Bir guvenlik ihlali durumunda etkilenen musteriler 72 saat icinde
+bilgilendirilir.

@@ -19,14 +19,17 @@ from config import (
     CONFIG_INLINE_MAX_CHARS,
     DEFAULT_DOC_SOURCE_TYPE,
     DOC_COLLECTION,
+    DOC_EMBED_MODEL,
     DOC_SOURCE_TYPE_DIR_MAP,
+    SEMANTIC_CHUNK_SIMILARITY_THRESHOLD,
     TEXT_CHUNK_OVERLAP,
     TEXT_CHUNK_SIZE,
+    TEXT_CHUNKING_METHOD,
 )
-from embeddings.ollama_embedder import embed_for_source_type
+from embeddings.ollama_embedder import embed, embed_for_source_type
 from ingestion.chunkers.code_chunker import chunk_code
 from ingestion.chunkers.config_chunker import chunk_config
-from ingestion.chunkers.text_chunker import chunk_text
+from ingestion.chunkers.text_chunker import chunk_text, chunk_text_semantic
 from ingestion.discovery import discover_files
 from ingestion.metadata import ChunkMetadata
 from ingestion.parsers import code_parser, config_parser, docx_parser, pdf_parser, text_parser
@@ -87,10 +90,15 @@ def _build_items(path: Path, category: str) -> tuple[list[tuple[str, dict]], str
         raw = text_parser.read_text(path)
 
     is_markdown = category == "text" and path.suffix.lower() in {".md", ".markdown"}
-    items = [
-        (chunk, {"chunk_type": "text", "name": header or None})
-        for header, chunk in chunk_text(raw, TEXT_CHUNK_SIZE, TEXT_CHUNK_OVERLAP, is_markdown=is_markdown)
-    ]
+    if TEXT_CHUNKING_METHOD == "semantic":
+        chunked = chunk_text_semantic(
+            raw, TEXT_CHUNK_SIZE,
+            embed_fn=lambda s: embed(s, DOC_EMBED_MODEL),
+            similarity_threshold=SEMANTIC_CHUNK_SIMILARITY_THRESHOLD,
+        )
+    else:
+        chunked = chunk_text(raw, TEXT_CHUNK_SIZE, TEXT_CHUNK_OVERLAP, is_markdown=is_markdown)
+    items = [(chunk, {"chunk_type": "text", "name": header or None}) for header, chunk in chunked]
     return items, None
 
 
@@ -150,7 +158,10 @@ def run(root: str | Path) -> dict:
     files_unchanged = 0
     chunks_written = 0
 
-    for path in files:
+    total = len(files)
+    for i, path in enumerate(files, start=1):
+        pct = i / total * 100 if total else 100
+        print(f"[ingest {i}/{total} - %{pct:.0f}] {path.relative_to(root).as_posix()}")
         try:
             n = _index_file(path, root)
         except Exception as exc:  # bir dosyadaki hata tum indexlemeyi durdurmasin

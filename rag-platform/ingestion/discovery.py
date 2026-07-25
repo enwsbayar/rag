@@ -16,7 +16,19 @@ from pathlib import Path
 
 import pathspec
 
-from config import DEFAULT_EXCLUDE_DIRS, MAX_FILE_SIZE_BYTES, SECURITY_EXCLUDE_PATTERNS
+from config import (
+    DEFAULT_EXCLUDE_DIRS,
+    DOCX_EXTENSIONS,
+    MAX_FILE_SIZE_BYTES,
+    PDF_EXTENSIONS,
+    SECURITY_EXCLUDE_PATTERNS,
+)
+
+# PDF/DOCX dogalari geregi binary/zip formatidir ve looks_binary() testinden
+# hep "binary" olarak gecerler - ama registry.py'de kendi ozel parser'lari
+# (pdfplumber, python-docx) var, bu yuzden binary sniff'ine hic sokulmadan
+# dogrudan gecmeliler. Bu kontrol olmadan PDF/DOCX hicbir zaman indexlenmez.
+_BINARY_SNIFF_EXEMPT_EXTENSIONS = PDF_EXTENSIONS | DOCX_EXTENSIONS
 
 
 def _load_gitignore_spec(root: Path) -> pathspec.PathSpec | None:
@@ -76,7 +88,7 @@ def discover_files(root: Path) -> list[Path]:
             if size == 0 or size > MAX_FILE_SIZE_BYTES:
                 continue
 
-            if looks_binary(path):
+            if path.suffix.lower() not in _BINARY_SNIFF_EXEMPT_EXTENSIONS and looks_binary(path):
                 continue
 
             discovered.append(path)

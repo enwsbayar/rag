@@ -111,6 +111,20 @@ Ollama'ya erisilemezse (kapali/kurulu degil) harness cokmez; konsola uyari
 basar ve o run icin llm_judge/faithfulness skorlarini atlar, sadece
 `answer_score` (semantic similarity) ile devam eder.
 
+## Sonuclari Excel'e cevirme
+
+`result.json` biriktikce (her run bir kayit) okumak zorlasiyor. Farkli
+embedding/llm kombinasyonlarini yan yana karsilastirmak icin `results/result.xlsx`
+uretebilirsin; `result.json`'a dokunmaz, sadece okur:
+
+```bash
+python export_results.py
+```
+
+Iki sheet uretir: `Runs` (her satir bir run - config + ozet metrikler) ve
+`Details` (her satir bir run'daki tek bir soru - beklenen/uretilen cevap,
+tum skorlar). Yeni bir run calistirdiktan sonra tekrar calistirip guncelle.
+
 ## result.json formati
 
 Her run icin ozet + soru bazli detaylar:

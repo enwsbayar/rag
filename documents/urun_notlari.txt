@@ -1,6 +1,11 @@
-AcmeBooks 3.0 surumu Ocak 2024'te yayinlandi.
-Bu surumde yapay zeka destekli fatura tanima ozelligi eklendi.
-AcmeBooks, Turkce, Ingilizce ve Almanca dillerini destekler.
-Platform aylik 29 dolardan baslayan fiyatlandirma sunar.
-AcmeBooks REST API uzerinden ucuncu parti entegrasyonlara izin verir.
-Musteri destek ekibi 7/24 canli destek saglar.
+AcmeBooks, Acme Yazilim'in bulut tabanli muhasebe platformudur. AcmeBooks 3.0
+surumu Ocak 2024'te yayinlanmis ve yapay zeka destekli fatura tanima ozelligi
+eklenmistir.
+
+AcmeBooks uc farkli fiyatlandirma paketiyle sunulmaktadir: Starter aylik 29
+dolar, Professional aylik 79 dolar, Enterprise ozel fiyatlandirma.
+
+AcmePay, 2021 yilinda piyasaya surulen odeme isleme urunudur. Islem basina
+komisyon orani yuzde 1.9 artı 0.30 dolardir.
+
+AcmeCRM, 2023 yilinda piyasaya surulmus musteri iliskileri yonetimi urunudur.

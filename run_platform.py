@@ -22,7 +22,7 @@ if __name__ == "__main__":
         use_llm_judge=True,
         use_faithfulness=True,
     )
-    summary = exp.run(run_name="rag-platform-baseline")
+    summary = exp.run(run_name="rag-platform-qwen7b-bgem3")
 
     print(f"run_id: {summary['run_id']}")
     print(f"answer_accuracy (semantic): {summary['answer_accuracy_pct']}")
@@ -31,4 +31,7 @@ if __name__ == "__main__":
     print(f"avg_mrr: {summary['avg_mrr']}")
     print(f"llm_judge_accuracy: {summary['llm_judge_accuracy']}")
     print(f"faithfulness_accuracy: {summary['faithfulness_accuracy']}")
+    print(f"ingest_seconds: {summary['ingest_seconds']}")
+    print(f"avg_query_seconds: {summary['avg_query_seconds']}")
+    print(f"total_seconds: {summary['total_seconds']}")
     print("results/result.json guncellendi.")

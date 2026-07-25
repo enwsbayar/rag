@@ -1,0 +1,17 @@
+# AcmeBooks uygulama konfigurasyonu
+
+session:
+  timeout_minutes: 30
+
+uploads:
+  max_upload_size_mb: 25
+
+rate_limiting:
+  max_requests_per_minute: 120
+
+backup:
+  interval_hours: 6
+
+localization:
+  default_locale: tr-TR
+  supported_locales: [tr-TR, en-US, de-DE]

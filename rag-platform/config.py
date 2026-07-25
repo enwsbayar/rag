@@ -44,6 +44,11 @@ TEXT_CHUNK_OVERLAP = int(os.getenv("TEXT_CHUNK_OVERLAP", "100"))
 CODE_CHUNK_MAX_LINES = int(os.getenv("CODE_CHUNK_MAX_LINES", "200"))  # cok uzun fonksiyonlar icin guvenlik siniri
 CONFIG_INLINE_MAX_CHARS = int(os.getenv("CONFIG_INLINE_MAX_CHARS", "1500"))  # bu boyutun altindaki json/yaml tek chunk
 
+# Metin chunking yontemi: "recursive" (sabit boyut, ayirici hiyerarsisi) veya
+# "semantic" (cumleleri embedding benzerligine gore gruplar, konu sinirinda boler)
+TEXT_CHUNKING_METHOD = os.getenv("TEXT_CHUNKING_METHOD", "recursive")
+SEMANTIC_CHUNK_SIMILARITY_THRESHOLD = float(os.getenv("SEMANTIC_CHUNK_SIMILARITY_THRESHOLD", "0.5"))
+
 # --- Retrieval ----------------------------------------------------------------
 TOP_K = int(os.getenv("TOP_K", "8"))
 

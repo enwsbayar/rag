@@ -36,6 +36,7 @@ birbiri ardina calistirip sonradan karsilastirabilirsin.
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -105,7 +106,9 @@ class RagExperiment:
         test_cases = self._load_test_cases()
         use_llm_judge, use_faithfulness = self._resolve_llm_flags()
 
+        ingest_start = time.perf_counter()
         self.pipeline.ingest(documents)
+        ingest_seconds = time.perf_counter() - ingest_start
 
         results = []
         answer_scores = []
@@ -116,7 +119,11 @@ class RagExperiment:
         faithfulness_scores = []
         config = None
 
-        for case in test_cases:
+        total_cases = len(test_cases)
+        for i, case in enumerate(test_cases, start=1):
+            pct = i / total_cases * 100 if total_cases else 100
+            print(f"[soru {i}/{total_cases} - %{pct:.0f}] {case.get('id', '?')}: {case['question'][:60]}")
+            case_start = time.perf_counter()
             query_result = self.pipeline.query(case["question"])
             config = query_result.config  # her query ayni config'i dondurmeli, sonuncusunu tutuyoruz
 
@@ -184,6 +191,7 @@ class RagExperiment:
                     entry["faithfulness_correct"] = faithful
                     entry["faithfulness_reasoning"] = reasoning
 
+            entry["duration_seconds"] = round(time.perf_counter() - case_start, 2)
             results.append(entry)
 
         if config is None:
@@ -196,9 +204,16 @@ class RagExperiment:
         llm_judge_accuracy = _average(llm_judge_scores)
         faithfulness_accuracy = _average(faithfulness_scores)
 
+        query_seconds_total = sum(entry["duration_seconds"] for entry in results)
+        avg_query_seconds = query_seconds_total / len(results) if results else 0.0
+
         run_record = {
             "run_id": run_name or datetime.now(timezone.utc).strftime("run_%Y%m%dT%H%M%SZ"),
             "timestamp": datetime.now(timezone.utc).isoformat(),
+            "ingest_seconds": round(ingest_seconds, 2),
+            "query_seconds_total": round(query_seconds_total, 2),
+            "avg_query_seconds": round(avg_query_seconds, 2),
+            "total_seconds": round(ingest_seconds + query_seconds_total, 2),
             "config": {
                 "ingestion_method": config.ingestion_method,
                 "parsing_method": config.parsing_method,
@@ -234,5 +249,7 @@ class RagExperiment:
                     print(f"[uyari] {self.results_path} bozuk/gecersiz JSON icerdigi icin sifirdan olusturuluyor.")
                     all_runs = []
         all_runs.append(run_record)
-        with open(self.results_path, "w", encoding="utf-8") as f:
+        tmp_path = self.results_path.with_suffix(".json.tmp")
+        with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(all_runs, f, ensure_ascii=False, indent=2)
+        tmp_path.replace(self.results_path)

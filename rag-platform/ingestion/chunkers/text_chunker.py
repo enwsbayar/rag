@@ -2,6 +2,10 @@
 
 Kullanim alani: .txt/.md dosyalari, PDF/Word'den cikarilan metin, ve
 tanimsiz/bilinmeyen uzantili dosyalar (generic fallback).
+
+Ayrica alternatif bir yontem olarak semantic chunking (chunk_text_semantic)
+sunulur: cumleleri embedding benzerligine gore gruplar, konu degisiminde
+yeni chunk baslatir.
 """
 
 import re
@@ -95,3 +99,63 @@ def chunk_text(text: str, chunk_size: int, overlap: int,
         for sub_chunk in recursive_char_split(text, chunk_size, overlap):
             result.append(("", sub_chunk))
     return result
+
+
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+
+
+def _split_sentences(text: str) -> list[str]:
+    return [s.strip() for s in _SENTENCE_RE.split(text.strip()) if s.strip()]
+
+
+def _cosine_similarity(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = sum(x * x for x in a) ** 0.5
+    norm_b = sum(y * y for y in b) ** 0.5
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return dot / (norm_a * norm_b)
+
+
+def _running_centroid(centroid: list[float], count: int, new_vec: list[float]) -> list[float]:
+    """Bir gruba yeni bir cumle eklendikce grubu temsil eden ortalama vektoru gunceller."""
+    return [(c * count + n) / (count + 1) for c, n in zip(centroid, new_vec)]
+
+
+def chunk_text_semantic(
+    text: str, max_chunk_size: int, embed_fn, similarity_threshold: float = 0.5
+) -> list[tuple[str, str]]:
+    """Cumleleri embedding benzerligine gore gruplar; konu degisince yeni chunk baslatir.
+
+    embed_fn: str -> list[float] (cagiran taraf hangi embedding modelini kullanacagini secer).
+    Bir onceki grubun ortalama (centroid) vektoruyle yeni cumlenin benzerligi
+    similarity_threshold'un altina duserse ya da grup max_chunk_size'i asarsa
+    yeni bir chunk baslatilir.
+    """
+    sentences = _split_sentences(text)
+    if not sentences:
+        return []
+    if len(sentences) == 1:
+        return [("", sentences[0])]
+
+    embeddings = [embed_fn(s) for s in sentences]
+
+    chunks: list[str] = []
+    current_sentences = [sentences[0]]
+    centroid = embeddings[0]
+
+    for i in range(1, len(sentences)):
+        candidate_text = " ".join(current_sentences + [sentences[i]])
+        similarity = _cosine_similarity(centroid, embeddings[i])
+        if similarity >= similarity_threshold and len(candidate_text) <= max_chunk_size:
+            current_sentences.append(sentences[i])
+            centroid = _running_centroid(centroid, len(current_sentences) - 1, embeddings[i])
+        else:
+            chunks.append(" ".join(current_sentences))
+            current_sentences = [sentences[i]]
+            centroid = embeddings[i]
+
+    if current_sentences:
+        chunks.append(" ".join(current_sentences))
+
+    return [("", c) for c in chunks]

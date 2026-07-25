@@ -70,8 +70,13 @@ class RagPlatformAdapter(RagPipeline):
                 ingestion_method="discovery(gitignore+security-filter)+incremental-hash",
                 parsing_method="pdfplumber(pdf)/python-docx(docx)/tree-sitter(code)/text(md-aware)",
                 chunking_method=(
-                    f"text=recursive({platform_config.TEXT_CHUNK_SIZE}/{platform_config.TEXT_CHUNK_OVERLAP}),"
-                    f"code=tree-sitter-ast(max{platform_config.CODE_CHUNK_MAX_LINES}lines)"
+                    f"text={platform_config.TEXT_CHUNKING_METHOD}"
+                    + (
+                        f"({platform_config.TEXT_CHUNK_SIZE}/{platform_config.TEXT_CHUNK_OVERLAP})"
+                        if platform_config.TEXT_CHUNKING_METHOD == "recursive"
+                        else f"(maxsize={platform_config.TEXT_CHUNK_SIZE},sim>={platform_config.SEMANTIC_CHUNK_SIMILARITY_THRESHOLD})"
+                    )
+                    + f",code=tree-sitter-ast(max{platform_config.CODE_CHUNK_MAX_LINES}lines)"
                 ),
                 embedding_method=f"code={platform_config.CODE_EMBED_MODEL},doc={platform_config.DOC_EMBED_MODEL}",
                 indexing_method=f"qdrant({platform_config.CODE_COLLECTION}+{platform_config.DOC_COLLECTION})",
