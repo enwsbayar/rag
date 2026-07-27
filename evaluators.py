@@ -12,12 +12,19 @@ harness hep calisir durumda kalir.
 
 from __future__ import annotations
 
+import os
 import re
 from functools import lru_cache
 
 from rag_interface import RetrievedChunk
 
 _ANSWER_MATCH_THRESHOLD = 0.6  # bu skorun uzerindeki cevaplar "dogru" sayilir
+
+# Model zaten yerel cache'de olsa bile transformers/huggingface_hub varsayilan
+# olarak hub'a "guncel mi" diye online kontrol atmaya calisiyor - internetsiz
+# ortamda bu istek patlayip harness'i cokertiyor. Cache'i oldugu gibi kullan.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 try:
     from sentence_transformers import SentenceTransformer

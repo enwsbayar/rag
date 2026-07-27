@@ -22,7 +22,7 @@ if __name__ == "__main__":
         use_llm_judge=True,
         use_faithfulness=True,
     )
-    summary = exp.run(run_name="rag-platform-bgem3-topk5-coderoute")
+    summary = exp.run(run_name="rag-platform-bgem3-topk5-coderoute-qwen7b-semanticchunk")
 
     print(f"run_id: {summary['run_id']}")
     print(f"answer_accuracy (semantic): {summary['answer_accuracy_pct']}")

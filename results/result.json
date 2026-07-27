@@ -14998,5 +14998,2690 @@
         "duration_seconds": 56.98
       }
     ]
+  },
+  {
+    "run_id": "rag-platform-bgem3-topk5-coderoute-qwen7b",
+    "timestamp": "2026-07-27T08:43:00.487651+00:00",
+    "ingest_seconds": 1.2,
+    "query_seconds_total": 6240.11,
+    "avg_query_seconds": 69.33,
+    "total_seconds": 6241.31,
+    "config": {
+      "ingestion_method": "discovery(gitignore+security-filter)+incremental-hash",
+      "parsing_method": "pdfplumber(pdf)/python-docx(docx)/tree-sitter(code)/text(md-aware)",
+      "chunking_method": "text=recursive(800/100),code=tree-sitter-ast(max200lines)",
+      "embedding_method": "code=all-minilm,doc=bge-m3",
+      "indexing_method": "qdrant(code_chunks+doc_chunks_bgem3)",
+      "retriever_method": "cosine-topk=5+code-route-heuristic",
+      "llm_method": "qwen2.5:7b",
+      "extra": {
+        "ollama_embed_host": "http://localhost:11434",
+        "ollama_llm_host": "http://localhost:11434",
+        "source_types_filter": null
+      }
+    },
+    "num_test_cases": 90,
+    "answer_accuracy": 0.7982,
+    "answer_accuracy_pct": "79.8%",
+    "retrieval_accuracy": 0.8556,
+    "avg_precision_at_k": 0.3765,
+    "avg_mrr": 0.7917,
+    "llm_judge_accuracy": 0.7028,
+    "faithfulness_accuracy": 0.5517,
+    "results": [
+      {
+        "id": "q1",
+        "question": "Anna Pavlovna Scherer hangi imparatoricenin nedimesi ve gozdesidir?",
+        "expected_answer": "Imparatorice Marya Fedorovna'nin nedimesi ve gozdesidir.",
+        "actual_answer": "Anna Pavlovna Scherer, Empress Marya Fedorovna'nın nedimesi ve gozdesidir.",
+        "answer_score": 0.8512,
+        "answer_correct": true,
+        "expected_sources": [
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieved_sources": [
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevap beklenen cevaptan aynen eslesmektedir.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is mostly accurate, but it doesn't fully consider the context of the passage. The text describes Anna Pavlovna Scherer as a maid of honor and favorite of Empress Marya Fedorovna, but it doesn't explicitly state that she's the empress's mistress.",
+        "duration_seconds": 79.25
+      },
+      {
+        "id": "q2",
+        "question": "Anna Pavlovna'nin davetine ilk gelen kisi kimdir ve olay hangi tarihte gecmektedir?",
+        "expected_answer": "Ilk gelen Prens Vasili Kuragin'dir; olay Temmuz 1805'te gecmektedir.",
+        "actual_answer": "Anna Pavlovna'nın davetine ilk gelen kişi Vasili Kuragindir ve olay 1805 ylun Temmuz ayında gecmektedir.",
+        "answer_score": 0.8379,
+        "answer_correct": true,
+        "expected_sources": [
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieved_sources": [
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "UDHR_first_article_all.txt",
+          "simple.yaml"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, but lacks precision in dates and names. The only mistake is the use of 'yil' instead of 'tarihi', which slightly affects the score.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer is mostly supported by the given text, but it also contains some external knowledge and assumptions. The main points are correct: Vasili Kuragin is the first guest to arrive at Anna Pavlovna's reception in July 1805. However, the answer does not fully account for the cough Anna Pavlovna has been suffering from, which could have affected her conversation with the prince.",
+        "duration_seconds": 83.56
+      },
+      {
+        "id": "q3",
+        "question": "Ayiklanmis element kayitlarinda Title tipindeki ilk elementin metni nedir?",
+        "expected_answer": "These are a few of my favorite things:",
+        "actual_answer": "These are a few of my favorite things:",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json"
+        ],
+        "retrieved_sources": [
+          "simple.json",
+          "simple.ndjson",
+          "simple.ndjson",
+          "simple.ndjson",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The expected answer matches the actual output, which is a quote from the song 'My Favorite Things'.",
+        "faithfulness_score": 1.0,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "Cevap, kaynak metinlerinde gecen bilgileri tamamen kullanıyor ve ek bilgi içermiyor.",
+        "duration_seconds": 64.15
+      },
+      {
+        "id": "q4",
+        "question": "Element kayitlari hangi kaynak dosyadan ayiklanmis ve hangi dil olarak isaretlenmis?",
+        "expected_answer": "simple.docx dosyasindan ayiklanmis ve dili eng olarak isaretlenmis.",
+        "actual_answer": "Element kayıtları \"simple.json\" ve \"simple.ndjson\" dosyalarından ayıklanmıştır ve dil olarak \"eng\" olarak isabetlenmiştir.",
+        "answer_score": 0.7391,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json"
+        ],
+        "retrieved_sources": [
+          "simple.json",
+          "simple.ndjson",
+          "simple.ndjson",
+          "simple.ndjson",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer generally matches the expected response in terms of content and structure.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is based on the provided JSON data and does not contain any information that is not present in the sources.",
+        "duration_seconds": 67.39
+      },
+      {
+        "id": "q5",
+        "question": "Pi degeri kac olarak tanimlanmis?",
+        "expected_answer": "3.14159",
+        "actual_answer": "3.14159",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The given answer matches the expected answer exactly.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The output is a mathematical constant (Pi) that can be found in the provided sources. The answer does not contain any information that is not present in the given text.",
+        "duration_seconds": 65.65
+      },
+      {
+        "id": "q6",
+        "question": "calling-birds listesinde hangi isimler yer aliyor?",
+        "expected_answer": "huey, dewey, louie ve fred.",
+        "actual_answer": "huey\ndewey\nlouie\nfred",
+        "answer_score": 0.9331,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "fake-html-pre.htm",
+          "example-steelJIS-datasheet.html",
+          "stanley-cups-with-emoji.tsv",
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected result, listing the names of Donald Duck's nephews.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "Some answers match information from the provided sources, but others appear to be new or unrelated information, indicating a mix of relevant and irrelevant responses.",
+        "duration_seconds": 60.28
+      },
+      {
+        "id": "q7",
+        "question": "partridges kaydinin konumu (location) ve sayisi nedir?",
+        "expected_answer": "Konumu 'a pear tree', sayisi 1.",
+        "actual_answer": "Partridges'in count değeri 1 ve location değeri \"a pear tree\" olarak kaydedilmiştir.",
+        "answer_score": 0.7874,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "ideas-page.html",
+          "fake-html-pre.htm",
+          "example-steelJIS-datasheet.html",
+          "simple.docx"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer correctly states the location and count of partridges, but lacks a clear phrase structure.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer is partially correct, as the count value of Partridges is indeed 1 and the location value is 'a pear tree'. However, it does not fully account for all the given information.",
+        "duration_seconds": 67.02
+      },
+      {
+        "id": "q8",
+        "question": "Reminder baslikli XML notu kime ve kimden gonderiliyor?",
+        "expected_answer": "Tove'ye, Jani'den gonderiliyor.",
+        "actual_answer": "Reminder başlıklı XML notu Tove'ye Jani'den gönderiliyor.",
+        "answer_score": 0.8235,
+        "answer_correct": true,
+        "expected_sources": [
+          "codeblock.md"
+        ],
+        "retrieved_sources": [
+          "codeblock.md",
+          "fake-html-pre.htm",
+          "simple.json",
+          "example-10k-1p.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected format and conveys the same meaning as the expected answer.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially supported by the provided XML notes and employment reference, but it also contains some information that is not present in the sources (e.g., 'Reminder' title). The score is thus set to 0.5.",
+        "duration_seconds": 80.59
+      },
+      {
+        "id": "q9",
+        "question": "Kod bloklari hangi iki isaretleme dili icin verilmis?",
+        "expected_answer": "HTML ve XML.",
+        "actual_answer": "Go ve Python için kod blokları verilmiştir.",
+        "answer_score": 0.6249,
+        "answer_correct": true,
+        "expected_sources": [
+          "codeblock.md"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-10k-1p.html",
+          "example-steelJIS-datasheet.html",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer does not match the expected response, as it mentions programming languages (Go and Python) instead of coding languages (HTML and XML).",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The response does not contain any information that is not already present in the provided source code files. The Go and Python code blocks are the main content of the response.",
+        "duration_seconds": 75.57
+      },
+      {
+        "id": "q10",
+        "question": "Ornek dosyalar arasinda HTML formatinda bir 10-K SEC dosyalamasi hangisidir?",
+        "expected_answer": "example-10k.html adli dosya.",
+        "actual_answer": "``example-10k.html``",
+        "answer_score": 0.8675,
+        "answer_correct": true,
+        "expected_sources": [
+          "README.rst"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "README.rst",
+          "codeblock.md",
+          "simple.json",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected response with minimal formatting differences.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially based on the provided sources, but it also includes some information that is not present in the sources (halusinasyon/uydurma). The answer does not accurately represent the content of the example-10k.html file.",
+        "duration_seconds": 67.19
+      },
+      {
+        "id": "q11",
+        "question": "Stylesheet testi icin hangi iki ornek dosya birlikte kullanilabilir?",
+        "expected_answer": "factbook.xml ve factbook.xsl dosyalari.",
+        "actual_answer": "`factbook.xml` ve `factbook.xsl` dosyaları stylesheet testi için kullanılabilir.",
+        "answer_score": 0.9047,
+        "answer_correct": true,
+        "expected_sources": [
+          "README.rst"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "example-steelJIS-datasheet.html",
+          "simple.json",
+          "factbook.xsl",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected response, correctly stating that factbook.xml and factbook.xsl files can be used together for stylesheet testing.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided text does not match the source material completely. Some information is missing or incorrect.",
+        "duration_seconds": 66.53
+      },
+      {
+        "id": "q12",
+        "question": "Go kodunda ekrana yazdirma icin hangi paket import edilmis?",
+        "expected_answer": "fmt paketi.",
+        "actual_answer": "\"fmt\"' paketi import edilmiş.",
+        "answer_score": 0.8278,
+        "answer_correct": true,
+        "expected_sources": [
+          "fake.go"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "ideas-page.html",
+          "ideas-page.html",
+          "example-10k-1p.html",
+          "ideas-page.html",
+          "ideas-page.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer accurately matches the expected response, with no additional details or irrelevant information.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not explicitly mention the 'fmt' package being imported, but it is mentioned in one of the source code snippets provided. Therefore, I score this answer as 0.5.",
+        "duration_seconds": 66.6
+      },
+      {
+        "id": "q13",
+        "question": "Go programi calistirildiginda hangi metni yazdirir?",
+        "expected_answer": "Hello Go!",
+        "actual_answer": "Hello Go!",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "fake.go"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "ideas-page.html",
+          "Performance-Audit-Discussion.pdf.txt",
+          "ideas-page.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The output 'Hello Go!' matches the expected answer as it is a common greeting message often associated with the Go programming language.",
+        "faithfulness_score": 1.0,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer 'Hello Go!' is entirely based on the provided Go programming code and does not contain any information that is not present in the source code.",
+        "duration_seconds": 66.13
+      },
+      {
+        "id": "q14",
+        "question": "Standart logging modulune eklenen ozel log seviyesinin adi ve sayisal degeri nedir?",
+        "expected_answer": "Adi DETAIL, sayisal degeri 15.",
+        "actual_answer": "Ozel log seviyesinin adı \"DETAIL\" ve sayisal degeri 15'tir.",
+        "answer_score": 0.7508,
+        "answer_correct": true,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "logger.py",
+          "fake.go",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected response in terms of content and structure.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially supported by the provided sources, as it mentions a custom logging level named 'DETAIL' with a numerical value of 15. However, the answer does not provide sufficient evidence to fully support its claim.",
+        "duration_seconds": 66.5
+      },
+      {
+        "id": "q15",
+        "question": "Kodda hangi iki logger nesnesi olusturuluyor?",
+        "expected_answer": "'unstructured' ve 'unstructured.trace' adli iki logger.",
+        "actual_answer": "logger ve trace_logger nesnesleri oluşturuluyor.",
+        "answer_score": 0.7578,
+        "answer_correct": true,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "logger.py",
+          "fake.go",
+          "ideas-page.html",
+          "ideas-page.html",
+          "ideas-page.html",
+          "example-10k-1p.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer is close to the expected one, but it's not a perfect match. The correct logger names are 'unstructured' and 'unstructured.trace', while the given answer mentions only 'logger' and 'trace_logger'. Although they share similar meanings, they do not exactly match the expected output.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially correct as it mentions the creation of logger and trace_logger objects, but does not provide a comprehensive explanation of the code snippets provided.",
+        "duration_seconds": 75.36
+      },
+      {
+        "id": "q16",
+        "question": "detail fonksiyonu logging.Logger sinifina nasil ekleniyor?",
+        "expected_answer": "logging.Logger.detail = detail seklinde sinifa dogrudan atanarak ekleniyor.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5854,
+        "answer_correct": false,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "logger.py",
+          "fake.go",
+          "fake-html-pre.htm",
+          "simple.ndjson",
+          "fake-html-pre.htm",
+          "example-steelJIS-datasheet.html",
+          "simple.json"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer does not mention the direct assignment of the detail function to the Logger class, which is expected.",
+        "faithfulness_score": 0.0,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The given answer does not match any information in the provided sources.",
+        "duration_seconds": 72.18
+      },
+      {
+        "id": "q17",
+        "question": "Tek bir kelimeden olusan bir belge var; bu kelime nedir?",
+        "expected_answer": "wombat",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5319,
+        "answer_correct": false,
+        "expected_sources": [
+          "file_we_dont_want_imported"
+        ],
+        "retrieved_sources": [
+          "simple.json",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "simple.ndjson",
+          "eng_spa_mult.xml"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer is not a single word that could be the subject of a document, and there is no explanation or hint about wombat being related to a document.",
+        "faithfulness_score": 0.0,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not match any information provided in the given sources.",
+        "duration_seconds": 64.74
+      },
+      {
+        "id": "q18",
+        "question": "Icinde yalnizca 'wombat' kelimesi gecen belgenin adi nedir?",
+        "expected_answer": "file_we_dont_want_imported adli uzantisiz dosya.",
+        "actual_answer": "[Kaynak: file_we_dont_want_imported]",
+        "answer_score": 0.8803,
+        "answer_correct": true,
+        "expected_sources": [
+          "file_we_dont_want_imported"
+        ],
+        "retrieved_sources": [
+          "file_we_dont_want_imported",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer correctly identifies the file name as 'file_we_dont_want_imported' without any extraneous details.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer is mostly supported by the sources, but there are some inconsistencies and unclear information.",
+        "duration_seconds": 60.19
+      },
+      {
+        "id": "q19",
+        "question": "Stanley Cups tablosunda hangi takimlar listeleniyor?",
+        "expected_answer": "Blues (STL), Flyers (PHI) ve Maple Leafs (TOR). Bazi varyantlarda TOR sehrine ait dorduncu bir emoji isimli satir daha bulunuyor.",
+        "actual_answer": "Blues, Flyers, Maple Leafs, 👨\\U+1F3FB🔧",
+        "answer_score": 0.7864,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv",
+          "stanley-cups.tsv",
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups-with-emoji.tsv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.csv",
+          "stanley-cups.tsv",
+          "factbook.xml"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer includes the correct teams (Blues and Flyers) but adds an extra team (Maple Leafs) and an emoji that is not present in the expected answer.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer only matches the 'Team' column in the Stanley Cups data, but does not match any information from the factbook XML. The answer also includes a mysterious symbol (👨ἿB️) that is not present in either the data or the factbook.",
+        "duration_seconds": 69.01
+      },
+      {
+        "id": "q20",
+        "question": "En cok Stanley Cup kazanan takim hangisi ve kac kupasi var?",
+        "expected_answer": "Belgeler celisiyor: bir kisminda en yuksek deger Maple Leafs'in 13 kupasi, digerlerinde 15 kupali ek bir satir yer aliyor.",
+        "actual_answer": "Maple Leafs, 13 adet Stanley Cup kazandı.",
+        "answer_score": 0.8213,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv",
+          "stanley-cups.tsv",
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups-with-emoji.tsv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.tsv",
+          "factbook.xml"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is partially correct, as Maple Leafs did win the Stanley Cup 13 times, but it's missing the additional information about other teams' cup counts.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially supported by the provided sources, as it correctly mentions the Maple Leafs' Stanley Cup wins. However, the exact number of wins (13) is not explicitly stated in any of the sources.",
+        "duration_seconds": 64.34
+      },
+      {
+        "id": "q21",
+        "question": "Blues takiminin sehri ve kupa sayisi nedir?",
+        "expected_answer": "Sehri STL, kupa sayisi 1. Tum varyantlarda ayni.",
+        "actual_answer": "STL, 1",
+        "answer_score": 0.8802,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv",
+          "stanley-cups.tsv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.tsv",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 0.5,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the city and cup title of Blues team, but lacks specific information about other teams.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer STL, 1 is partially supported by the provided sources. The Stanley Cup information matches with the first three rows of the CSV data, but the fourth row contains a different team (👨ἿB) that is not mentioned in the text.",
+        "duration_seconds": 64.15
+      },
+      {
+        "id": "q22",
+        "question": "Flyers ile Maple Leafs arasindaki kupa farki kactir?",
+        "expected_answer": "11 kupa (Flyers 2, Maple Leafs 13).",
+        "actual_answer": "2",
+        "answer_score": 0.6349,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv",
+          "stanley-cups.tsv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.tsv",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 0.5,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer lacks the correct information about the cup difference between Flyers and Maple Leafs.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not match any information provided in the source texts.",
+        "duration_seconds": 53.39
+      },
+      {
+        "id": "q23",
+        "question": "Insan Haklari Evrensel Beyannamesi'nin birinci maddesi ne soyluyor?",
+        "expected_answer": "Tum insanlarin ozgur, onur ve haklar bakimindan esit dogdugunu; akil ve vicdan sahibi olduklarini ve birbirlerine kardeslik ruhuyla davranmalari gerektigini soyluyor.",
+        "actual_answer": "Insan Hakları Evrensel Beyannamesi'nin birinci maddesi, insanın doğudukunda özgürlük ve hak eden eşitlik konusundaki tüm dillerde ortak bir ifadedir. Cümlenin genel anlamı şöyledir:\n\nInsanların doğup büyüdüklerinde özgür ve hak eden eşittir. Onlar nefsini ve aklını taşır ve birbirleriyle kardeşlik duygusuyla davranmalidırlar.",
+        "answer_score": 0.7793,
+        "answer_correct": true,
+        "expected_sources": [
+          "eng_spa_mult.txt",
+          "eng_spa_mult.md",
+          "eng_spa_mult.org",
+          "eng_spa_mult.rst",
+          "eng_spa_mult.html",
+          "eng_spa_mult.xml",
+          "eng_spa.txt",
+          "eng_afr_spa.txt"
+        ],
+        "retrieved_sources": [
+          "UDHR_first_article_all.txt",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevap, beklenen cevaptan sadece kavramsal olarak eslesmektedir, bazı kelimelerin yerini alan ve kelime kelime ayni olmayarak anlamsal olarak dogru bir cevaptır.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The translation accurately captures the essence of the Universal Declaration of Human Rights' first article, conveying the idea that humans are born free and equal in dignity and rights. However, it may lack some nuances and subtle expressions present in the original texts.",
+        "duration_seconds": 90.6
+      },
+      {
+        "id": "q24",
+        "question": "Bu madde Ispanyolca olarak nasil ifade edilmis?",
+        "expected_answer": "Todos los seres humanos nacen libres e iguales en dignidad y derechos y, dotados como estan de razon y conciencia, deben comportarse fraternalmente los unos con los otros.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.4984,
+        "answer_correct": false,
+        "expected_sources": [
+          "eng_spa_mult.txt",
+          "eng_spa.txt",
+          "eng_afr_spa.txt"
+        ],
+        "retrieved_sources": [
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The text does not resemble the expected Spanish translation of a human rights statement, as it lacks specific phrases and sentence structure.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The response does not fully rely on the given sources, but rather includes new information that is not present in the texts.",
+        "duration_seconds": 64.04
+      },
+      {
+        "id": "q25",
+        "question": "Maddenin Afrikaans cevirisi hangi belgede yer aliyor?",
+        "expected_answer": "eng_afr_spa.txt dosyasinda; bu dosya Ingilizce ve Ispanyolca'nin yaninda Afrikaans cevirisini de iceriyor.",
+        "actual_answer": "Alle menslike wesens word vry, met gelyke waardigheid en regte gebore.",
+        "answer_score": 0.4821,
+        "answer_correct": false,
+        "expected_sources": [
+          "eng_afr_spa.txt"
+        ],
+        "retrieved_sources": [
+          "UDHR_first_article_all.txt",
+          "example-10k-1p.html",
+          "eng_spa_mult.xml",
+          "norwich-city.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer is not a response to the question about where the translation of something is located, but rather seems to be a philosophical statement.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer is partially correct. It matches the Dutch text, but not exactly. The original text uses 'word' instead of 'become', and 'met gelyke waardigheid en regte' instead of 'met gelyke waardigheid en regte gebore'. The answer also omits some phrases from the original texts in other languages.",
+        "duration_seconds": 87.85
+      },
+      {
+        "id": "q26",
+        "question": "Birinci maddenin tum dillerdeki derlemesi kime ait ve hangi yillari kapsayan bir telif hakki tasiyor?",
+        "expected_answer": "Insan Haklari Yuksek Komiserligi Ofisi'ne (OHCHR) ait; telif hakki 1996-2009 yillarini kapsiyor.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5921,
+        "answer_correct": false,
+        "expected_sources": [
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieved_sources": [
+          "UDHR_first_article_all.txt",
+          "fake-html-pre.htm",
+          "UDHR_first_article_all.txt",
+          "fake-html-pre.htm",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The generated answer does not match the expected answer and lacks relevant information.",
+        "faithfulness_score": 0.3,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer does not fully match the information presented in the given sources. Some parts of the answer are not found in any of the sources, indicating a level of creativity or imagination rather than purely factual content.",
+        "duration_seconds": 64.0
+      },
+      {
+        "id": "q27",
+        "question": "Abkhaz ve Aceh dilleri birinci maddenin cevirileri arasinda yer aliyor mu?",
+        "expected_answer": "Evet, ikisi de atum diller derlemesinde yer aliyor.",
+        "actual_answer": "Hayır, Abkhaz ve Aceh dilleri birinci maddenin çevirileri arasında yer almıyor. Abkhaz çeviri, Klau dilinden Aceh çevirisinde ise Yeonbyeon dilinden türetilmiş gibi görünüyor ancak belirli bir içerik sunmuyor.",
+        "answer_score": 0.6697,
+        "answer_correct": true,
+        "expected_sources": [
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieved_sources": [
+          "UDHR_first_article_all.txt",
+          "eng_spa_mult.xml",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.4,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The expected answer mentions the classification of Abkhaz and Aceh languages as 'atum' languages, whereas the given answer does not provide this information. Instead, it describes the origin of each language's translation, which is a minor detail compared to the overall classification.",
+        "faithfulness_score": 0.3,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The response does not fully capture the content of the Universal Declaration of Human Rights' first article. The Abkhaz and Aceh translations are missing from the list of translations provided in the sources.",
+        "duration_seconds": 79.67
+      },
+      {
+        "id": "q28",
+        "question": "Favori seyler olarak hangi maddeler sayiliyor?",
+        "expected_answer": "Parrots ve Hockey.",
+        "actual_answer": "Parrots\nHockey",
+        "answer_score": 0.9825,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json",
+          "simple.ndjson"
+        ],
+        "retrieved_sources": [
+          "simple.ndjson",
+          "simple.docx",
+          "simple.json",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 1.0,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer contains one correct item ('Parrots') and one missing item ('Hockey'), but the order is not exactly matched in the expected output.",
+        "faithfulness_score": 0.6,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is present in the text as a list item ('Parrots' and 'Hockey') with similar formatting to the original text. However, it does not contain any specific information that can be found only in the given sources.",
+        "duration_seconds": 70.02
+      },
+      {
+        "id": "q29",
+        "question": "Ayiklanmis element kayitlari hangi kaynak dosyadan uretilmis?",
+        "expected_answer": "simple.docx dosyasindan uretilmis.",
+        "actual_answer": "Kurumlu element kayıtlarının üretildiği kaynak dosyası \"simple.docx\"'den产生的元素记录来源于哪个文件？答案：简单文档（simple.docx）。",
+        "answer_score": 0.7916,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json",
+          "simple.ndjson"
+        ],
+        "retrieved_sources": [
+          "simple.json",
+          "simple.ndjson",
+          "simple.ndjson",
+          "ideas-page.html",
+          "ideas-page.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly consistent with the expected response, but includes extra wording and uses Chinese characters instead of Turkish.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is 'simple.docx' because all the metadata records have a common file name 'simple.docx', which suggests that they are from the same source document.",
+        "duration_seconds": 72.84
+      },
+      {
+        "id": "q30",
+        "question": "Ayiklanmis kayitlarda hangi sehir ve posta kodu geciyor?",
+        "expected_answer": "DOYLESTOWN, PA 18901.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5155,
+        "answer_correct": false,
+        "expected_sources": [
+          "simple.json",
+          "simple.ndjson"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "fake-html-pre.htm",
+          "UDHR_first_article_all.txt",
+          "fake-html-pre.htm",
+          "UDHR_first_article_all.txt",
+          "simple.yaml"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The information provided does not match the expected answer because it mentions 'bu bilgi verilen kaynaklarda yok' which means 'this information is not provided in the given source', indicating that the correct post office code and city (DOYLESTOWN, PA 18901) are not available in the given resources.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer does not match any information in the given sources.",
+        "duration_seconds": 67.0
+      },
+      {
+        "id": "q31",
+        "question": "Iwan Roberts hangi tarihte ve nerede dogdu?",
+        "expected_answer": "26 Haziran 1968'de Wales'in Bangor sehrinde (Gwynedd) dogdu.",
+        "actual_answer": "Iwan Roberts 26 Haziran 1968'te Bangor, Wales'da doğdu.",
+        "answer_score": 0.7156,
+        "answer_correct": true,
+        "expected_sources": [
+          "norwich-city.txt"
+        ],
+        "retrieved_sources": [
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevapların büyük kısmı aynı, sadece bir kaç kelime farklı.",
+        "faithfulness_score": 0.9,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is consistent with the provided sources, but it's not a direct quote from any of them.",
+        "duration_seconds": 62.73
+      },
+      {
+        "id": "q32",
+        "question": "Norwich City formasiyla kac maca cikti ve kac gol atti?",
+        "expected_answer": "1997-2004 arasinda 278 macta 84 gol atti.",
+        "actual_answer": "Norwich City formasıyla 306 oyuntha çıktı ve 97 gol attı.",
+        "answer_score": 0.7651,
+        "answer_correct": true,
+        "expected_sources": [
+          "norwich-city.txt"
+        ],
+        "retrieved_sources": [
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The produced answer is close to the expected answer in terms of numbers, but not identical; it lacks precision.",
+        "faithfulness_score": 0.9,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer matches the information in the given text sources, with no apparent hallucination or fabrication.",
+        "duration_seconds": 61.59
+      },
+      {
+        "id": "q33",
+        "question": "Wales milli takiminda kac kez forma giydi ve kac gol atti?",
+        "expected_answer": "1989-2001 arasinda 15 kez forma giydi, hic gol atmadi.",
+        "actual_answer": "Wales milli takımında toplam 14 kez forma giydi ve hiç gol attı.",
+        "answer_score": 0.7794,
+        "answer_correct": true,
+        "expected_sources": [
+          "norwich-city.txt"
+        ],
+        "retrieved_sources": [
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is partially correct, but the number of times the player wore the form is incorrect.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is mostly supported by the sources, but there are some minor inconsistencies and lack of detail.",
+        "duration_seconds": 62.26
+      },
+      {
+        "id": "q34",
+        "question": "Yazdigi kitabin adi nedir ve hangi yil yayimlandi?",
+        "expected_answer": "'All I Want for Christmas ...' adli kitap 2004'te yayimlandi; adi disindaki gorunumune yapilan bir gonderme.",
+        "actual_answer": "Yazdigı kitabı \"All I Want for Christmas...\" adını veriyor ve 2004 yılında yayımlandı.",
+        "answer_score": 0.9174,
+        "answer_correct": true,
+        "expected_sources": [
+          "norwich-city.txt"
+        ],
+        "retrieved_sources": [
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, but it's a bit wordy and doesn't quite match the expected response in terms of concision.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer can be derived from the given sources with some minor modifications.",
+        "duration_seconds": 66.41
+      },
+      {
+        "id": "q35",
+        "question": "Anna Pavlovna Scherer hangi imparatoricenin nedimesi ve gozdesidir?",
+        "expected_answer": "Imparatorice Marya Fedorovna'nin nedimesi ve gozdesidir.",
+        "actual_answer": "Anna Pavlovna Scherer, Empress Marya Fedorovna'nın nedimesi ve gozdesidir.",
+        "answer_score": 0.8512,
+        "answer_correct": true,
+        "expected_sources": [
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieved_sources": [
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevap, beklenen cevaba benzer, ancak kelime kelime aynısı değildir.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer does not contain any information from the provided sources and seems to be based on general knowledge.",
+        "duration_seconds": 64.76
+      },
+      {
+        "id": "q36",
+        "question": "Davete ilk gelen konuk kimdir ve olay hangi ay ve yilda gecmektedir?",
+        "expected_answer": "Ilk gelen Prens Vasili Kuragin'dir; olay Temmuz 1805'te gecmektedir.",
+        "actual_answer": "Davette ilk gelen konuk Vasili Kuragin'dir. Olay 1805年7月发生。",
+        "answer_score": 0.9147,
+        "answer_correct": true,
+        "expected_sources": [
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieved_sources": [
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "simple.yaml",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, except for the minor mistake in the date format.",
+        "faithfulness_score": 0.9,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is largely supported by the given sources. The key details mentioned in the output (Vasili Kuragin being the first guest, the date being July 1805) can be found in the text. However, some minor information such as Anna Pavlovna's health issues and her conversation with Prince Vasili are not explicitly stated in the sources.",
+        "duration_seconds": 74.3
+      },
+      {
+        "id": "q37",
+        "question": "Ev sahibi hangi rahatsizliktan muzdarip ve bu kelime neden dikkat cekici?",
+        "expected_answer": "La grippe'ten muzdarip; grippe o donemde St. Petersburg'da yeni bir kelimeydi ve yalnizca elit kesim tarafindan kullaniliyordu.",
+        "actual_answer": "Anna Pavlovna sahibi, morallik olarak acısından ve bu zor zamanlarda duygusal bir şey duyuyorsa ne olabileceğini sormaktan rahatlamanız gerektiğini söylüyor. Bu kelime \"grippe\" dikkat çekici çünkü verilen kaynakta yeni bir kavram olduğunu belirtiyor, St. Petersburg'daki elitede kullanılıyordu.",
+        "answer_score": 0.8348,
+        "answer_correct": true,
+        "expected_sources": [
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieved_sources": [
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "UDHR_first_article_all.txt",
+          "norwich-city.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 1.0,
+        "llm_judge_score": 0.4,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer partially captures the reasoning that La grippe was a new concept in St. Petersburg, but it doesn't fully explain why 'grippe' is attention-grabbing.",
+        "faithfulness_score": 0.6,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer partially matches the provided sources, but also includes new information not present in the texts. The use of the term 'grippe' is mentioned as a new concept used by the elite in St. Petersburg, which is supported by the source. However, the rest of the answer does not directly correlate with any specific sentence or phrase from the provided texts.",
+        "duration_seconds": 90.42
+      },
+      {
+        "id": "q38",
+        "question": "Davetiyeler hangi dilde yazilmis ve konuklar hangi saatler arasinda bekleniyor?",
+        "expected_answer": "Fransizca yazilmis; konuklar aksam 7 ile 10 arasinda bekleniyor.",
+        "actual_answer": "Davetiyeler Fransızca yazılmış ve konuklar saat 7 ile 10 arasında bekleniyor.",
+        "answer_score": 0.9571,
+        "answer_correct": true,
+        "expected_sources": [
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieved_sources": [
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "book-war-and-peace-1p.txt",
+          "simple.yaml"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly accurate, but it lacks a few details and has a slight deviation in wording.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer accurately captures the main points from the given text, but does not fully represent the nuances and tone of the original passage.",
+        "duration_seconds": 67.98
+      },
+      {
+        "id": "q39",
+        "question": "Kamu gorevlilerinin hizmet sunumunu tanimlayan kac kavram sayiliyor ve bunlar nelerdir?",
+        "expected_answer": "Bes kavram: etkin (effectively), verimli (efficiently), ekonomik (economically), etik (ethically) ve hakkaniyetli (equitably).",
+        "actual_answer": "5 kavram sayılır ve bu kavramlar: etkili, verimli, ekonomik, etiksel ve eşitlikte.",
+        "answer_score": 0.7692,
+        "answer_correct": true,
+        "expected_sources": [
+          "Performance-Audit-Discussion.pdf.txt"
+        ],
+        "retrieved_sources": [
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, with only minor discrepancies in wording. The expected concepts are effectively, efficiently, economically, ethically, and equitably, whereas the actual answer mentions etiksel instead of ethically, and eşitlikte instead of equitably.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer partially matches the source materials. The five concepts mentioned in the Government Auditing Standards (GAGAS) are indeed effective, efficient, economical, ethical, and equitable. However, the answer does not fully capture the nuances of the original text, which emphasizes the importance of these concepts in auditing public functions and services.",
+        "duration_seconds": 88.3
+      },
+      {
+        "id": "q40",
+        "question": "Bu tartisma metni GAGAS'i degistiriyor mu ve baglayici gereklilik iceriyor mu?",
+        "expected_answer": "Hayir; gereklilik icermiyor, GAGAS'i degistirmiyor ve yorumlayici rehber sayilmiyor.",
+        "actual_answer": "Bu tartışma metni GAGAS'i değiştirmemektedir, aynı zamanda baglayıcı gereklilik de içermez.",
+        "answer_score": 0.8616,
+        "answer_correct": true,
+        "expected_sources": [
+          "Performance-Audit-Discussion.pdf.txt"
+        ],
+        "retrieved_sources": [
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt",
+          "fake-html-pre.htm",
+          "Performance-Audit-Discussion.pdf.txt",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The generated response is very close to the expected one, with minor differences in wording, but maintains the same meaning.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer is generally consistent with the source material, but contains some information that is not explicitly mentioned in the sources. The answer does not contain any glaring errors or contradictions.",
+        "duration_seconds": 74.4
+      },
+      {
+        "id": "q41",
+        "question": "Kamu kaynaklarinin kullanimina iliskin hesap verebilirlik kavrami hangi paragrafta ele aliniyor?",
+        "expected_answer": "Paragraf 1.02'de ele aliniyor.",
+        "actual_answer": "Paragraph 1.02 ele alır kamu kaynaklarının kullanımına ilişkin hesap verebilirlik kavramı.",
+        "answer_score": 0.7726,
+        "answer_correct": true,
+        "expected_sources": [
+          "Performance-Audit-Discussion.pdf.txt"
+        ],
+        "retrieved_sources": [
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt",
+          "fake-html-pre.htm",
+          "Performance-Audit-Discussion.pdf.txt",
+          "Performance-Audit-Discussion.pdf.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The provided answer matches the expected answer in terms of meaning and completeness.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer partially addresses the source material and extracts relevant information, but also includes some new concepts not present in the original text.",
+        "duration_seconds": 65.51
+      },
+      {
+        "id": "q42",
+        "question": "Bu tartisma kimlere, hangi konuda yardimci olmak icin hazirlanmis?",
+        "expected_answer": "GAGAS'a uygun performans denetimleri yurutup denetim hedefleri gelistiren denetcilere, kavramlari anlayip uygulamalarinda yardimci olmak icin hazirlanmis.",
+        "actual_answer": "Bu tartışma, hükümet kurumlarına (Federal, devlet ve yerel entitie), kritik fonksiyonlar koruması ve politikaları belirleme görevine sahip özel sektör kurumlarına modellemeyi, simulasyonları ve analizleri sağlayarak yardımcı olmak için hazırlanmıştır. Ayrıca, para kaybına karşı hükümetinizin faaliyetlerini desteklemeye yönelik tavsiyelerde bulunmayı hedefliyor. Kritik veri yapılarını korumak ve paraya benzer işe yaramayan faaliyetlere (parazit faaliyetlere) karşı mücadele için de yardımcı olmak amaçlanıyor.",
+        "answer_score": 0.6892,
+        "answer_correct": true,
+        "expected_sources": [
+          "Performance-Audit-Discussion.pdf.txt"
+        ],
+        "retrieved_sources": [
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevap beklenen cevaptan daha fazla detay içeriyor ve yardımcı olmak için hazırlanmış kurumlar ile kullanılan kavramlar arasındaki benzerliği vurguluyor.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The response is generally consistent with the source materials, but some information seems to be inferred or not explicitly mentioned in the texts.",
+        "duration_seconds": 89.11
+      },
+      {
+        "id": "q43",
+        "question": "Bu SEC dosyalamasi hangi sirkete ait ve sirket hangi eyalette kurulmus?",
+        "expected_answer": "Galaxy Gaming, Inc.'e ait; Nevada'da kurulmus.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.4986,
+        "answer_correct": false,
+        "expected_sources": [
+          "example-10k-1p.html"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "example-10k-1p.html",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 0.5,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer does not match any expected information in the given SEC filing.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer does not accurately reflect the information presented in the source materials. The main points discussed in the EDGAR filing (e.g. indicating whether the registrant is a shell company, providing registrant name) are not addressed in the answer.",
+        "duration_seconds": 63.06
+      },
+      {
+        "id": "q44",
+        "question": "Sirketin hisse islem sembolu nedir ve hangi borsada islem goruyor?",
+        "expected_answer": "Sembolu GLXZ; OTCQB pazarinda islem goruyor.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5661,
+        "answer_correct": false,
+        "expected_sources": [
+          "example-10k-1p.html"
+        ],
+        "retrieved_sources": [
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer does not match the expected response as the symbol and exchange are missing.",
+        "faithfulness_score": 0.0,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not appear in the provided source texts.",
+        "duration_seconds": 57.27
+      },
+      {
+        "id": "q45",
+        "question": "Sirketin merkez adresi nedir?",
+        "expected_answer": "6480 Cameron Street Ste. 305, Las Vegas, NV 89118.",
+        "actual_answer": "6480 Cameron Street Ste305, Las Vegas, NV 89118",
+        "answer_score": 0.9877,
+        "answer_correct": true,
+        "expected_sources": [
+          "example-10k-1p.html"
+        ],
+        "retrieved_sources": [
+          "example-10k-1p.html",
+          "factbook.xml",
+          "fake-html-pre.htm",
+          "example-10k-1p.html",
+          "README.rst"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, but lacks a space between 'Ste' and '305', which is not expected.",
+        "faithfulness_score": 1.0,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is entirely contained within the provided source text and does not contain any external information or references.",
+        "duration_seconds": 62.85
+      },
+      {
+        "id": "q46",
+        "question": "Kayitli telefon numarasi nedir?",
+        "expected_answer": "(702) 939-3254",
+        "actual_answer": "939-3254",
+        "answer_score": 0.9824,
+        "answer_correct": true,
+        "expected_sources": [
+          "example-10k-1p.html"
+        ],
+        "retrieved_sources": [
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "ideas-page.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The generated response is mostly accurate, but lacks the area code '702' which is an important detail in a phone number.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially supported by the source text, as it mentions a telephone number (939-3254) but does not explicitly state that it belongs to the registrant's office.",
+        "duration_seconds": 67.38
+      },
+      {
+        "id": "q47",
+        "question": "SNB22-3 kalitesi hangi standart kapsaminda tanimlanmis?",
+        "expected_answer": "JIS G 4108 standardi kapsaminda; ozel kullanim baglanti malzemeleri icin alasimli celik cubuklar.",
+        "actual_answer": "SNB22-3 kalitesi JIS G 4108 standartı kapsamında tanımlanmış.",
+        "answer_score": 0.7595,
+        "answer_correct": true,
+        "expected_sources": [
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieved_sources": [
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer mostly matches the expected response in terms of content and context.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially supported by the provided sources. The chemical composition and mechanical properties of SNB22-3 are mentioned in the table, but there is no direct reference to JIS G 4108 standard in the text. However, it can be inferred that SNB22-3 meets the requirements of this standard based on its characteristics.",
+        "duration_seconds": 78.27
+      },
+      {
+        "id": "q48",
+        "question": "SNB22-3'un krom ve molibden oranlari nedir?",
+        "expected_answer": "Krom 0.75-1.2%, molibden 0.15-0.25%.",
+        "actual_answer": "0.75 - 1.2 %",
+        "answer_score": 0.8139,
+        "answer_correct": true,
+        "expected_sources": [
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieved_sources": [
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The provided answer partially matches the expected answer, missing the molibden range information.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not exactly match the information provided in the sources. The given range for Mo (0.75 - 1.2) is not supported by the chemical composition table which only shows a maximum value of 0.025 for P and S, but allows for a wider range of values for other elements.",
+        "duration_seconds": 78.05
+      },
+      {
+        "id": "q49",
+        "question": "SNB22-3 cubuklarinin akma dayanimi ve cekme dayanimi kactir?",
+        "expected_answer": "Akma dayanimi 890 N/mm2, cekme dayanimi 1000 N/mm2; uzama 12%, kesit daralmasi 40%.",
+        "actual_answer": "SNB22-3 çubuklarının tensile strength (cekme dayanımı) 1000 N/mm², yield strength (akma dayanımı) ise 890 N/mm² dir.",
+        "answer_score": 0.7974,
+        "answer_correct": true,
+        "expected_sources": [
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieved_sources": [
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer accurately conveys the information about SNB22-3 steel bars' tensile strength and yield strength.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer is mostly based on the given datasheet and standards, but it does not exactly match the values listed. The tensile strength is mentioned as 'up to' 2 values, whereas the yield strength has a single value.",
+        "duration_seconds": 81.48
+      },
+      {
+        "id": "q50",
+        "question": "Bu celik hangi urunlerin imalatinda kullaniliyor?",
+        "expected_answer": "Nukleer reaktorler ve diger ozel kullanimlar icin civata, saplama, pul ve somun imalatinda kullaniliyor.",
+        "actual_answer": "Rolled or forget alloy steel bars to be used for the manufacture of the bolts, stud bolts, washers, nuts and other for nuclear reactors and other special uses.",
+        "answer_score": 0.8221,
+        "answer_correct": true,
+        "expected_sources": [
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieved_sources": [
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "UDHR_first_article_all.txt",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The produced answer is close to the expected one in terms of content, but lacks a clear and concise expression of the main idea.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer is mostly accurate and consistent with the information in the source text, but it may not fully capture all the details mentioned.",
+        "duration_seconds": 72.07
+      },
+      {
+        "id": "q51",
+        "question": "Yeni fikir edinmenin yolu ne olarak tarif ediliyor?",
+        "expected_answer": "Anomalileri fark etmek: garip, eksik veya bozuk gorunen seyleri sormak.",
+        "actual_answer": "Yeni fikir edinmenin yolunu, asıl kaynakta tanımlayarak özetleyebiliriz:\n\nYeni fikirlerin ortaya çıkması için anormallere dikkat etmek, normların dışındaki şeylere bakmak ve bilginin boşluğuna giderek geriye doğru inceleme yapmak olabilir. Bu boşluklar genellikle basitçe görürken onları keşfetmeyi unutmuş olmayan ve araştırmaların öncesini keşfedilmiş gibi düşünenler tarafından fark edilebilir.",
+        "answer_score": 0.781,
+        "answer_correct": true,
+        "expected_sources": [
+          "ideas-page.html"
+        ],
+        "retrieved_sources": [
+          "ideas-page.html",
+          "ideas-page.html",
+          "ideas-page.html",
+          "UDHR_first_article_all.txt",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The provided answer is close to the expected one as it mentions the importance of noticing anomalies and exploring unconventional ideas, but the wording is not identical and lacks a concise and direct approach.",
+        "faithfulness_score": 0.4,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The generated response is partially accurate but lacks depth and originality. It correctly emphasizes the importance of noticing anomalies and exploring knowledge gaps, but the explanation is too simplistic and does not provide a clear framework for generating new ideas.",
+        "duration_seconds": 102.58
+      },
+      {
+        "id": "q52",
+        "question": "Anomalileri aramak icin en iyi yer neresi olarak gosteriliyor?",
+        "expected_answer": "Bilginin sinirlari, yani arastirmanin en on cephesi. Gunluk yasamda da gorulebilir ama en iyi yer sinirlar.",
+        "actual_answer": "anomalileri arayarak yeni fikirler bulma konusunda verilen bilgilere göre, en iyi yer de \"fraktal elde kurulmuş bollukların\" aracılığıyla bilginin sınırlarına yaklaşıldığında bulunur.",
+        "answer_score": 0.787,
+        "answer_correct": true,
+        "expected_sources": [
+          "ideas-page.html"
+        ],
+        "retrieved_sources": [
+          "ideas-page.html",
+          "ideas-page.html",
+          "simple.docx",
+          "UDHR_first_article_all.txt",
+          "ideas-page.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.6,
+        "mrr": 1.0,
+        "llm_judge_score": 0.4,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer is not entirely accurate, as it adds extra details that are not present in the expected response.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The generated response is mostly relevant to the original text and expands on the idea of finding new ideas by noticing anomalies. However, it does not introduce any entirely new information or insights.",
+        "duration_seconds": 76.04
+      },
+      {
+        "id": "q53",
+        "question": "Bilginin nasil buyudugu hangi benzetmeyle anlatiliyor?",
+        "expected_answer": "Fraktal olarak buyudugu soyleniyor: uzaktan kenarlari duzgun gorunur, yakinlasinca bosluklarla dolu oldugu anlasilir.",
+        "actual_answer": "bilginin gelişmesi fractali olarak benzetilir. Yani, uzaktan bakıldığında düzleşmiş gibi görünse de, yakından bakıldığında birçok boşluk ve düğüm olur.",
+        "answer_score": 0.8157,
+        "answer_correct": true,
+        "expected_sources": [
+          "ideas-page.html"
+        ],
+        "retrieved_sources": [
+          "ideas-page.html",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevapın anlamı_fraktal olarak buyudugu soyleniyor: uzaktan kenarlari duzgun gorunur, yakinlasinca bosluklarla dolu oldugu anlasilir ile uyumlu, ancak bir miktar ekstra detay içerdi.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially based on the provided texts, but also includes some novel information that is not present in the sources.",
+        "duration_seconds": 75.14
+      },
+      {
+        "id": "q54",
+        "question": "Metnin yazilmasina ne vesile oldu ve hangi tarihte yazildi?",
+        "expected_answer": "Ocak 2023'te yazildi; birisi yazarin denemelerini bir GPT modeline verip iyi fikirlerin nereden geldigini sormus, yazar da kendi cevabini yazmaya karar vermis.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.6257,
+        "answer_correct": true,
+        "expected_sources": [
+          "ideas-page.html"
+        ],
+        "retrieved_sources": [
+          "UDHR_first_article_all.txt",
+          "norwich-city.txt",
+          "fake-html-pre.htm",
+          "norwich-city.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.3,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The generated response does not provide any relevant information about the origin or date of the text, and instead states that such information is unavailable in provided sources.",
+        "faithfulness_score": 0.0,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer does not match any information in the given sources.",
+        "duration_seconds": 61.96
+      },
+      {
+        "id": "q55",
+        "question": "USA PATRIOT Act hangi kanun numarasiyla ve hangi kongre doneminde yururluge girdi?",
+        "expected_answer": "Public Law 107-56 numarasiyla, 107. Kongre doneminde.",
+        "actual_answer": "USA PATRIOT Act, 107. Kongrede ve Publ. L. 107-56 kanunuyla yürürlüğe girdi.",
+        "answer_score": 0.8751,
+        "answer_correct": true,
+        "expected_sources": [
+          "fake-html-pre.htm"
+        ],
+        "retrieved_sources": [
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "Cevap beklenen cevaptan kelime kelime ayni olmasa da anlamca dogru ve eksiksizdir.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer is largely accurate, but omits some details and does not fully reflect the content of the source material.",
+        "duration_seconds": 66.1
+      },
+      {
+        "id": "q56",
+        "question": "Kanun hangi tarihte kabul edildi ve tasari numarasi nedir?",
+        "expected_answer": "26 Ekim 2001'de kabul edildi; tasari numarasi H.R. 3162.",
+        "actual_answer": "Kanun 26 Ekim 2001 tarihinde kabul edildi ve tasarı numarası H.R. 3162'tir.",
+        "answer_score": 0.9341,
+        "answer_correct": true,
+        "expected_sources": [
+          "fake-html-pre.htm"
+        ],
+        "retrieved_sources": [
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly accurate, but lacks the specific phrase 'accepted' for 'kabul edildi', and uses a trivial difference in wording.",
+        "faithfulness_score": 0.9,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer can be directly extracted from the provided sources. The key phrases 'Approved October 26, 2001' and 'LEGISLATIVE HISTORY--H.R. 3162:' clearly indicate that H.R. 3162 was passed on October 26, 2001.",
+        "duration_seconds": 71.38
+      },
+      {
+        "id": "q57",
+        "question": "PATRIOT kisaltmasinin acilimi nedir?",
+        "expected_answer": "Uniting and Strengthening America by Providing Appropriate Tools Required to Intercept and Obstruct Terrorism.",
+        "actual_answer": "UNITING AND STRENGTHENING AMERICA BY PROVIDING APPROPRIATE TOOLS REQUIRED TO INTERCEPT AND OBSTRUCT TERRORISM (USA PATRIOT ACT) ACT OF 2001",
+        "answer_score": 0.9373,
+        "answer_correct": true,
+        "expected_sources": [
+          "fake-html-pre.htm"
+        ],
+        "retrieved_sources": [
+          "fake-html-pre.htm",
+          "norwich-city.txt",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.8,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct but includes extra details that are not present in the expected response.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer matches the title of a public law from the US Government Printing Office, but does not provide any additional information or insights beyond the title.",
+        "duration_seconds": 65.09
+      },
+      {
+        "id": "q58",
+        "question": "Kanunun beyan edilen amaci nedir?",
+        "expected_answer": "ABD'de ve dunyada terorist eylemleri caydirmak ve cezalandirmak, kolluk kuvvetlerinin sorusturma araclarini guclendirmek ve benzeri amaclar.",
+        "actual_answer": "To deter and punish terrorist acts in the United States and around the world, to enhance law enforcement investigatory tools, and for other purposes.",
+        "answer_score": 0.8521,
+        "answer_correct": true,
+        "expected_sources": [
+          "fake-html-pre.htm"
+        ],
+        "retrieved_sources": [
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 1.0,
+        "mrr": 1.0,
+        "llm_judge_score": 0.95,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer accurately conveys the intended purpose of the legislation, with minor variations in wording.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially supported by the sources, as it mentions the purpose of the USA PATRIOT ACT to deter and punish terrorist acts, which aligns with the source text. However, the answer does not fully reflect the scope of the act's purposes, which also includes enhancing law enforcement investigatory tools and other purposes.",
+        "duration_seconds": 70.99
+      },
+      {
+        "id": "q59",
+        "question": "Ulke kayitlarinda kac ulke var ve bunlar hangileri?",
+        "expected_answer": "Dort ulke: United States, Canada, France ve Trinidad & Tobago.",
+        "actual_answer": "5 ülken var ve bunlar United States, Canada, France, Trinidad & Tobado ve Comoros.",
+        "answer_score": 0.8784,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xml"
+        ],
+        "retrieved_sources": [
+          "factbook.xml",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "example-10k-1p.html",
+          "factbook.xsl"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is close but not exact as it includes an additional country (Comoros) and the order of countries does not match the expected one.",
+        "faithfulness_score": 0.4,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer partially matches the information in the provided sources. While Comoros is mentioned as one of the countries, Trinidad & Tobado is not recognized as a country by any of the sources.",
+        "duration_seconds": 68.82
+      },
+      {
+        "id": "q60",
+        "question": "Fransa'nin lideri ve sporu nedir?",
+        "expected_answer": "Lideri Emmanuel Macron, sporu Soccer.",
+        "actual_answer": "Fransa'nın lideri Emmanuel Macron ve sporu Futbol (Soccer) dir.",
+        "answer_score": 0.9306,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xml"
+        ],
+        "retrieved_sources": [
+          "factbook.xml",
+          "factbook.xsl",
+          "norwich-city.txt",
+          "UDHR_first_article_all.txt",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is mostly correct, but the wording could be improved.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "Cevap Fransa'nin lideri Emmanuel Macron ve sporu Futbol (Soccer) dir. Ancak kaynak metinlerinde bu bilgi bulunmaz.",
+        "duration_seconds": 62.9
+      },
+      {
+        "id": "q61",
+        "question": "Baskenti Washington, DC olan ulkenin sporu nedir?",
+        "expected_answer": "Baseball.",
+        "actual_answer": "Baseball",
+        "answer_score": 0.9913,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xml"
+        ],
+        "retrieved_sources": [
+          "factbook.xml",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "fake-html-pre.htm",
+          "simple.docx"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected response.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not match any information in the provided sources.",
+        "duration_seconds": 54.38
+      },
+      {
+        "id": "q62",
+        "question": "Lideri Keith Rowley olan ulkenin baskenti ve sporu nedir?",
+        "expected_answer": "Baskenti Port of Spain, sporu Track & Field.",
+        "actual_answer": "Baskenti Port of Spain ve sporu Atletizm (Track & Field) olan ülkenin lideri Keith Rowley'dir.",
+        "answer_score": 0.788,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xml"
+        ],
+        "retrieved_sources": [
+          "factbook.xml",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The response matches the expected answer in terms of content.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not match any information in the provided source texts, as there is no mention of a country with capital Port of Spain and leader Keith Rowley having Track & Field (Atletizm) as its sport.",
+        "duration_seconds": 66.83
+      },
+      {
+        "id": "q63",
+        "question": "Stylesheet hangi kolonlari iceren bir tablo uretiyor?",
+        "expected_answer": "Country, Capital, Leader ve Sport kolonlarini.",
+        "actual_answer": "<xsl:for-each select=\"factbook/country\">\n<tr>\n  <td><xsl:value-of select=\"name\"/></td>\n  <td><xsl:value-of select=\"capital\"/></td>\n  <td><xsl:value-of select=\"leader\"/></td>\n  <td><xsl:value-of select=\"sport\"/></td>\n</tr>\n</xsl:for-each>",
+        "answer_score": 0.6813,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xsl"
+        ],
+        "retrieved_sources": [
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "factbook.xsl",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 0.3333,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The XSLT stylesheet correctly generates a table with the specified columns (Country, Capital, Leader, and Sport) by referencing the corresponding elements in the 'factbook' XML structure.",
+        "faithfulness_score": 0.0,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The output does not match the input data and contains unrelated information.",
+        "duration_seconds": 79.04
+      },
+      {
+        "id": "q64",
+        "question": "Uretilen HTML sayfasinin basligi nedir?",
+        "expected_answer": "World Factbook.",
+        "actual_answer": "Sample HTML",
+        "answer_score": 0.6076,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xsl"
+        ],
+        "retrieved_sources": [
+          "codeblock.md",
+          "eng_spa_mult.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.2,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer does not match the expected result as the question is about the title of an HTML page, while the response is a code snippet named 'Sample HTML'.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is mostly correct, but it doesn't fully match the source materials. The HTML example provided is not identical to the original HTML code in the sources.",
+        "duration_seconds": 61.03
+      },
+      {
+        "id": "q65",
+        "question": "Tablo baslik satirinin arka plan rengi hangi renk kodu ile verilmis?",
+        "expected_answer": "#9acd32",
+        "actual_answer": "#f0f0f0",
+        "answer_score": 0.8166,
+        "answer_correct": true,
+        "expected_sources": [
+          "factbook.xsl"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "ideas-page.html"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer #f0f0f0 does not match the expected color code #9acd32 for the background of the table header row.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer contains some information not present in the sources, such as HTML code and JavaScript snippets.",
+        "duration_seconds": 66.75
+      },
+      {
+        "id": "q66",
+        "question": "Stylesheet hangi dugum uzerinde dongu kuruyor?",
+        "expected_answer": "factbook/country dugumleri uzerinde xsl:for-each ile dongu kuruyor.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5776,
+        "answer_correct": false,
+        "expected_sources": [
+          "factbook.xsl"
+        ],
+        "retrieved_sources": [
+          "simple.json",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer does not match the expected response because it does not provide a specific example or explanation of how Stylesheet uses XSLT on the 'factbook/country' nodes.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is not present in the provided sources, as it does not match any of the text elements or metadata.",
+        "duration_seconds": 66.63
+      },
+      {
+        "id": "q67",
+        "question": "Standart logging modulune eklenen ozel log seviyesinin adi ve sayisal degeri nedir?",
+        "expected_answer": "Adi DETAIL, sayisal degeri 15.",
+        "actual_answer": "ADI: DETAIL  \n SAYISAL DEGERI: 15",
+        "answer_score": 0.9158,
+        "answer_correct": true,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "logger.py",
+          "fake.go",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected format and contains the correct information.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The given code snippet is a logging system implementation in Python, which is relevant to the provided financial reports and security-related texts. However, there is no direct connection between the code and the specific topics mentioned in the reports, such as money laundering or internal control over financial reporting.",
+        "duration_seconds": 67.05
+      },
+      {
+        "id": "q68",
+        "question": "Kodda hangi iki logger nesnesi olusturuluyor?",
+        "expected_answer": "'unstructured' ve 'unstructured.trace' adli iki logger.",
+        "actual_answer": "logger ve trace_logger nesnesleri olşturuldu.",
+        "answer_score": 0.7542,
+        "answer_correct": true,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "logger.py",
+          "fake.go",
+          "ideas-page.html",
+          "ideas-page.html",
+          "ideas-page.html",
+          "example-10k-1p.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The expected answer 'unstructured' and 'unstructured.trace' is not matched with the actual answer 'logger' and 'trace_logger', although both sets of logger names contain similar words.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially based on the provided sources, but it also contains additional information not found in the sources.",
+        "duration_seconds": 69.58
+      },
+      {
+        "id": "q69",
+        "question": "Yeni seviyenin adi logging sistemine nasil kaydediliyor?",
+        "expected_answer": "logging.addLevelName(DETAIL, 'DETAIL') cagrisiyla kaydediliyor.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5861,
+        "answer_correct": false,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "logger.py",
+          "fake.go",
+          "fake-html-pre.htm",
+          "example-10k-1p.html",
+          "example-steelJIS-datasheet.html",
+          "example-10k-1p.html",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 1.0,
+        "llm_judge_score": 0.0,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The expected answer does not match the given information.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not contain information from the provided sources. It only provides a general description of pen register and trap and trace devices, but it does not specifically mention creating a custom logging level or adding a custom log method to the logging.Logger class.",
+        "duration_seconds": 69.02
+      },
+      {
+        "id": "q70",
+        "question": "detail metodu mesaji kaydetmeden once hangi kontrolu yapiyor?",
+        "expected_answer": "self.isEnabledFor(DETAIL) ile seviyenin etkin olup olmadigini kontrol ediyor, ardindan self._log cagiriyor.",
+        "actual_answer": "Bu bilgi verilen kaynaklarda yok.",
+        "answer_score": 0.5005,
+        "answer_correct": false,
+        "expected_sources": [
+          "logger.py"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "simple.json",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.1429,
+        "mrr": 0.5,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer does not match the expected one, as it does not mention self.isEnabledFor(DETAIL) at all.",
+        "faithfulness_score": 0.0,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not match the given sources as none of the text or code snippets provided contain information about mechanical properties, yield strength, tensile strength, or elongation.",
+        "duration_seconds": 67.36
+      },
+      {
+        "id": "q71",
+        "question": "Ayiklanmis element kayitlarinda Title tipindeki ilk elementin metni nedir?",
+        "expected_answer": "These are a few of my favorite things:",
+        "actual_answer": "These are a few of my favorite things:",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json"
+        ],
+        "retrieved_sources": [
+          "simple.json",
+          "simple.ndjson",
+          "simple.ndjson",
+          "simple.ndjson",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The provided answer matches the expected answer exactly.",
+        "faithfulness_score": 1.0,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is directly mentioned in the source texts and does not contain any information that is not present in the sources.",
+        "duration_seconds": 62.2
+      },
+      {
+        "id": "q72",
+        "question": "Kayitlar hangi kaynak dosyadan uretilmis ve dil olarak ne isaretlenmis?",
+        "expected_answer": "simple.docx dosyasindan uretilmis, dil eng olarak isaretlenmis.",
+        "actual_answer": "\"simple.docx\", \"eng\"",
+        "answer_score": 0.8288,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json"
+        ],
+        "retrieved_sources": [
+          "simple.ndjson",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "simple.json",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 0.25,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer is partially correct as it provides the file name 'simple.docx' but lacks the specification of the language being English.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The response is generally accurate and relevant to the given texts, but it includes some information that is not present in the sources (hallucination). The score is therefore lower than it would be if the response only included information that was explicitly stated in the sources.",
+        "duration_seconds": 72.54
+      },
+      {
+        "id": "q73",
+        "question": "Liste maddesi olarak hangi iki oge yer aliyor?",
+        "expected_answer": "Parrots ve Hockey.",
+        "actual_answer": "Parrots  \nHockey",
+        "answer_score": 0.9825,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json"
+        ],
+        "retrieved_sources": [
+          "fake-html-pre.htm",
+          "fake-html-pre.htm",
+          "simple.json",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 0.3333,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The expected answer mentions 'Parrots and Hockey', but the provided answer only includes one of them.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is based on some information from the provided text, but it does not directly match any specific details or concepts found in the sources.",
+        "duration_seconds": 60.77
+      },
+      {
+        "id": "q74",
+        "question": "Kayitlarda hangi sehir, eyalet ve posta kodu geciyor?",
+        "expected_answer": "DOYLESTOWN, PA 18901.",
+        "actual_answer": "Las Vegas, NV 89118",
+        "answer_score": 0.6281,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.json"
+        ],
+        "retrieved_sources": [
+          "fake.go",
+          "logger.py",
+          "fake-html-pre.htm",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.3,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The given answer is partially correct in terms of location type (city), but incorrect in terms of city name and state.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is partially supported by the provided sources. The first source is a Go programming example, which does not contain information about Las Vegas or its postal code. The second and third sources are legislation texts that do not mention Las Vegas either. However, the fourth source is an XML data containing information about an entity's address, including city/town, state/province, and postal/zip code. Although it does not explicitly state 'Las Vegas', the combination of 'Cameron Street' and '89118' postal code suggests that the answer might be related to this entity's location.",
+        "duration_seconds": 85.44
+      },
+      {
+        "id": "q75",
+        "question": "Pi degeri kac olarak tanimlanmis?",
+        "expected_answer": "3.14159",
+        "actual_answer": "3.14159",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected response exactly, indicating a perfect score.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer 3.14159 is present in the given sources, but it's not directly quoted from any of them. It seems to be a common mathematical constant that can be deduced from various scientific and cultural contexts.",
+        "duration_seconds": 66.28
+      },
+      {
+        "id": "q76",
+        "question": "calling-birds listesinde hangi isimler yer aliyor?",
+        "expected_answer": "huey, dewey, louie ve fred.",
+        "actual_answer": "huey\ndewey\nlouie\nfred",
+        "answer_score": 0.9331,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "fake-html-pre.htm",
+          "example-steelJIS-datasheet.html",
+          "stanley-cups-with-emoji.tsv",
+          "book-war-and-peace-1p.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The generated answer is partially correct as it includes some of the expected names (huey, dewey, louie, and fred), but lacks the completeness and accuracy expected in a calling-birds list.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The generated answer contains information from the provided sources, but it is mostly unrelated to the main topic and seems to be a random combination of names.",
+        "duration_seconds": 65.45
+      },
+      {
+        "id": "q77",
+        "question": "xmas-fifth-day altinda golden-rings ve french-hens degerleri kactir?",
+        "expected_answer": "golden-rings 5, french-hens 3.",
+        "actual_answer": "5 ve 3",
+        "answer_score": 0.7566,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "fake-html-pre.htm",
+          "simple.ndjson",
+          "UDHR_first_article_all.txt",
+          "UDHR_first_article_all.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer matches the expected format and value.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer seems to be a combination of the first letter of each word in the provided texts. The correct answer would be 'P5' but since it's not explicitly stated, I assume the answer is based on the text content.",
+        "duration_seconds": 62.79
+      },
+      {
+        "id": "q78",
+        "question": "partridges kaydinin sayisi ve konumu nedir?",
+        "expected_answer": "Sayisi 1, konumu 'a pear tree'.",
+        "actual_answer": "partridges kaydinin sayi 1 ve konumu \"a pear tree\" olarak belgelenmis.",
+        "answer_score": 0.8998,
+        "answer_correct": true,
+        "expected_sources": [
+          "simple.yaml"
+        ],
+        "retrieved_sources": [
+          "simple.yaml",
+          "ideas-page.html",
+          "example-10k-1p.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The provided answer is mostly correct, but lacks clarity and precision in its wording.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer does not match the provided sources. The correct information is that the number of partridges is '1' and their location is 'a pear tree', which are both mentioned in the 'xmas-fifth-day' section.",
+        "duration_seconds": 68.69
+      },
+      {
+        "id": "q79",
+        "question": "Ornek dosyalar arasinda HTML formatinda bir 10-K SEC dosyalamasi hangisi?",
+        "expected_answer": "example-10k.html adli dosya.",
+        "actual_answer": "- ``example-10k.html`` - A 10-K SEC filing in HTML format",
+        "answer_score": 0.8214,
+        "answer_correct": true,
+        "expected_sources": [
+          "README.rst"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "README.rst",
+          "codeblock.md",
+          "simple.json",
+          "simple.ndjson"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 1.0,
+        "llm_judge_score": 0.9,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The response is mostly correct, but it could be more concise and direct.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer does not fully align with the information in the source text.",
+        "duration_seconds": 63.21
+      },
+      {
+        "id": "q80",
+        "question": "Stylesheet testi icin hangi iki ornek dosya birlikte kullanilabilir?",
+        "expected_answer": "factbook.xml ve factbook.xsl.",
+        "actual_answer": "-  ``example-10k.html``\n-  ``factbook.xml``/``factbook.xsl``",
+        "answer_score": 0.9049,
+        "answer_correct": true,
+        "expected_sources": [
+          "README.rst"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "example-steelJIS-datasheet.html",
+          "simple.json",
+          "factbook.xsl",
+          "example-steelJIS-datasheet.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The expected answer is factbook.xml and factbook.xsl, but the generated answers also include example-10k.html which is not relevant to Stylesheet testing.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided information is partially relevant to the task of evaluating an RAG system. However, the majority of the text appears to be unrelated to RAG systems and is likely an example of halusinasyon/uydurma.",
+        "duration_seconds": 75.47
+      },
+      {
+        "id": "q81",
+        "question": "layout-parser-paper.pdf hangi belgenin kopyasi?",
+        "expected_answer": "Layout parser makalesinin PDF kopyasi.",
+        "actual_answer": "layout-parser-paper.pdf, layout parser makalesinin PDF kopyasını içeren bir dosya.",
+        "answer_score": 0.9436,
+        "answer_correct": true,
+        "expected_sources": [
+          "README.rst"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "simple.ndjson",
+          "eng_spa_mult.xml",
+          "ideas-page.html",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The generated response is mostly accurate, but could be improved by providing a more concise answer that directly addresses the question.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The provided answer does not fully align with the information presented in the source materials. While the answer mentions the layout-parser-paper.pdf file, it does not address the other documents mentioned in the example docs directory or the XBRL 10-K instructions. The answer appears to be a summary of the layout-parser-paper.pdf file and does not demonstrate a thorough understanding of the other provided resources.",
+        "duration_seconds": 70.98
+      },
+      {
+        "id": "q82",
+        "question": "XBRL formatinda ornek 10-K cekilirken curl istegine neden user agent eklenmesi gerekiyor?",
+        "expected_answer": "Header'da user agent tanimli olmadigi takdirde SEC sitesi istegi reddediyor.",
+        "actual_answer": "SEC site'i requeste bir user agent eklendiğinde kabul edilebilir hale getirir. Bu bilgi, verilen kaynaklarda açıkça belirtilmiştir.",
+        "answer_score": 0.7508,
+        "answer_correct": true,
+        "expected_sources": [
+          "README.rst"
+        ],
+        "retrieved_sources": [
+          "README.rst",
+          "README.rst",
+          "example-10k-1p.html",
+          "fake-html-pre.htm",
+          "fake-html-pre.htm"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.4,
+        "mrr": 1.0,
+        "llm_judge_score": 0.6,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is partially correct but lacks clarity and detail. It does not explicitly state that the SEC site rejects requests without a user agent.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The information provided is largely consistent with the given sources, but some details may be inferred or not explicitly stated.",
+        "duration_seconds": 64.79
+      },
+      {
+        "id": "q83",
+        "question": "HTML orneginde sayfa basligi (title) ne olarak verilmis?",
+        "expected_answer": "Sample HTML.",
+        "actual_answer": "Sample HTML",
+        "answer_score": 0.9921,
+        "answer_correct": true,
+        "expected_sources": [
+          "codeblock.md"
+        ],
+        "retrieved_sources": [
+          "codeblock.md",
+          "eng_spa_mult.html",
+          "example-steelJIS-datasheet.html",
+          "simple.ndjson",
+          "simple.json"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The expected answer matches the provided answer exactly.",
+        "faithfulness_score": 0.7,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The generated response closely matches the provided HTML and JSON data, but does not perfectly replicate the content. The provided information includes metadata about the file and its contents, as well as actual text from the document.",
+        "duration_seconds": 62.74
+      },
+      {
+        "id": "q84",
+        "question": "HTML orneginin govdesinde hangi baslik ve paragraf yer aliyor?",
+        "expected_answer": "h1 basligi 'Hello, World!', paragraf 'This is a simple HTML example.'",
+        "actual_answer": "<h1>Hello, World!</h1>\n<p>This is a simple HTML example.</p>",
+        "answer_score": 0.962,
+        "answer_correct": true,
+        "expected_sources": [
+          "codeblock.md"
+        ],
+        "retrieved_sources": [
+          "codeblock.md",
+          "eng_spa_mult.html",
+          "factbook.xsl",
+          "README.rst",
+          "simple.json"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer accurately reflects the expected format and content of an HTML example.",
+        "duration_seconds": 57.55
+      },
+      {
+        "id": "q85",
+        "question": "XML notu kime, kimden gonderiliyor ve basligi nedir?",
+        "expected_answer": "Tove'ye, Jani'den; basligi Reminder.",
+        "actual_answer": "XML notu Tove'ye Jani'den gönderilmiştir ve başlığı \"Reminder\" olarak belirtilmiştir.",
+        "answer_score": 0.7577,
+        "answer_correct": true,
+        "expected_sources": [
+          "codeblock.md"
+        ],
+        "retrieved_sources": [
+          "codeblock.md",
+          "simple.json",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 0.8,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The given answer is mostly correct, but slightly wordy and uses incorrect phrases like 'basligi olarak belirtilmiştir'. The expected answer only needed to convey the same meaning in fewer words.",
+        "faithfulness_score": 1.0,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The answer is directly extracted from the provided XML sources and does not contain any information that is not present in the original text.",
+        "duration_seconds": 70.09
+      },
+      {
+        "id": "q86",
+        "question": "XML notunun govdesinde ne yaziyor?",
+        "expected_answer": "Don't forget me this weekend!",
+        "actual_answer": "Don't forget me this weekend!",
+        "answer_score": 1.0,
+        "answer_correct": true,
+        "expected_sources": [
+          "codeblock.md"
+        ],
+        "retrieved_sources": [
+          "codeblock.md",
+          "simple.json",
+          "example-10k-1p.html",
+          "example-10k-1p.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer is a direct quote from the question, indicating that the RAG system's response matches the expected response.",
+        "faithfulness_score": 0.5,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is partially supported by the XML data, as it mentions a note with a similar message ('Don't forget me this weekend!'). However, the exact context and relevance of this message to the overall content are not clear, which reduces the score.",
+        "duration_seconds": 68.92
+      },
+      {
+        "id": "q87",
+        "question": "Kupa tablosunda hangi takimlar listeleniyor?",
+        "expected_answer": "Blues, Flyers ve Maple Leafs.",
+        "actual_answer": "Stanley Cups tablosunda listelenen takımlar: Blues, Flyers, Maple Leafs ve 👨‍🧳🔧.",
+        "answer_score": 0.8397,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.csv",
+          "stanley-cups.tsv",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 0.3333,
+        "llm_judge_score": 0.5,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The response contains the correct teams (Blues, Flyers, Maple Leafs) but also includes irrelevant information and an emoji, which deviates from the expected answer.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer partially matches the given sources, but also includes information not present in the tables (e.g. 👨‍🧳🔧). The answer does not accurately represent the content of the provided texts.",
+        "duration_seconds": 66.85
+      },
+      {
+        "id": "q88",
+        "question": "Maple Leafs kac kupa kazanmis ve hangi sehirle iliskilendirilmis?",
+        "expected_answer": "13 kupa; TOR (Toronto) ile iliskilendirilmis.",
+        "actual_answer": "Maple Leafs 13 kupa kazanmış ve Toronto ile iliskilendirilmış.",
+        "answer_score": 0.7445,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.tsv",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 0.5,
+        "llm_judge_score": 1.0,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer accurately reflects the information about Maple Leafs' cup wins and their association with Toronto.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer contains information not present in the sources, such as the number of cups won by Maple Leafs and their connection to Toronto.",
+        "duration_seconds": 59.79
+      },
+      {
+        "id": "q89",
+        "question": "En az kupasi olan takim hangisi ve kac kupasi var?",
+        "expected_answer": "Blues, 1 kupa.",
+        "actual_answer": "Flyers, en az kupasıyla 2 ta kazanmıştır.",
+        "answer_score": 0.685,
+        "answer_correct": true,
+        "expected_sources": [
+          "stanley-cups.csv"
+        ],
+        "retrieved_sources": [
+          "stanley-cups-with-emoji.csv",
+          "stanley-cups.csv",
+          "stanley-cups-with-emoji.tsv",
+          "stanley-cups.tsv",
+          "norwich-city.txt"
+        ],
+        "retrieval_score": 1.0,
+        "retrieval_correct": true,
+        "precision_at_k": 0.2,
+        "mrr": 0.5,
+        "llm_judge_score": 0.7,
+        "llm_judge_correct": true,
+        "llm_judge_reasoning": "The answer 'Flyers' and the explanation that they have at least 2 Cups aligns well with the expected answer 'Blues', which also has a single Cup.",
+        "faithfulness_score": 0.2,
+        "faithfulness_correct": false,
+        "faithfulness_reasoning": "The answer is based on the provided text, but it's not a direct inference. The text doesn't mention Flyers winning Stanley Cups at all.",
+        "duration_seconds": 61.81
+      },
+      {
+        "id": "q90",
+        "question": "Tablonun kolon basliklari nedir?",
+        "expected_answer": "Team, Location ve Stanley Cups.",
+        "actual_answer": "Grade, Classification, Standards",
+        "answer_score": 0.5788,
+        "answer_correct": false,
+        "expected_sources": [
+          "stanley-cups.csv"
+        ],
+        "retrieved_sources": [
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-steelJIS-datasheet.html",
+          "example-10k-1p.html"
+        ],
+        "retrieval_score": 0.0,
+        "retrieval_correct": false,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "llm_judge_score": 0.3,
+        "llm_judge_correct": false,
+        "llm_judge_reasoning": "The answer is not entirely correct as it does not match the expected categories of Team, Location, and Stanley Cups, but rather focuses on different aspects.",
+        "faithfulness_score": 0.8,
+        "faithfulness_correct": true,
+        "faithfulness_reasoning": "The provided answer only includes information that is present in the given sources, specifically Grade, Classification, and Standards.",
+        "duration_seconds": 61.09
+      }
+    ]
   }
 ]
