@@ -25,8 +25,13 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     context_parts = [f"[Kaynak: {c['metadata'].get('file_path', '?')}]\n{c['text']}" for c in chunks]
     context = "\n\n---\n\n".join(context_parts)
     return (
-        "Asagidaki kurumsal baglami kullanarak soruyu cevapla. "
-        "Baglamda cevap yoksa bunu acikca belirt, uydurma bilgi verme.\n\n"
+        "Asagidaki kurumsal baglami kullanarak soruyu cevapla. Kurallar:\n"
+        "1. SADECE asagidaki baglamda yazan bilgiyi kullan, kendi genel bilgini veya "
+        "tahminini KATMA.\n"
+        "2. Baglamda cevap yoksa veya yetersizse, bunu acikca belirt "
+        "(orn. 'Bu bilgi verilen kaynaklarda yok'). Uydurma, tahmin etme.\n"
+        "3. Cevabini kisa ve net tut, sadece soruyla dogrudan ilgili bilgiyi ver, "
+        "baglamdaki alakasiz detaylari tekrarlama.\n\n"
         f"Baglam:\n{context}\n\n"
         f"Soru: {question}\n"
         "Cevap:"

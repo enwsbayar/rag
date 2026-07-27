@@ -80,7 +80,7 @@ class RagPlatformAdapter(RagPipeline):
                 ),
                 embedding_method=f"code={platform_config.CODE_EMBED_MODEL},doc={platform_config.DOC_EMBED_MODEL}",
                 indexing_method=f"qdrant({platform_config.CODE_COLLECTION}+{platform_config.DOC_COLLECTION})",
-                retriever_method=f"cosine-topk={self.top_k}",
+                retriever_method=f"cosine-topk={self.top_k}+code-route-heuristic",
                 llm_method=platform_config.LLM_MODEL,
                 extra={
                     "ollama_embed_host": platform_config.OLLAMA_EMBED_HOST,

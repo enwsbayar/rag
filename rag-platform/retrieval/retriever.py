@@ -15,11 +15,24 @@ def _build_filter(source_types: list[str] | None) -> qmodels.Filter | None:
     )
 
 
+_CODE_KEYWORDS = [
+    "kod", "code", "fonksiyon", "function", "sinif", "sınıf", "class",
+    "python", "golang", " go ", "go dili", "go programi", "go kodu",
+    "logger", "logging", "import", "paket", "package", "metod", "method",
+    "degisken", "değişken", ".py", ".go",
+]
+
+
+def _looks_code_related(query: str) -> bool:
+    lowered = f" {query.lower()} "
+    return any(kw in lowered for kw in _CODE_KEYWORDS)
+
+
 def retrieve(
     query: str,
     top_k: int = TOP_K,
     source_types: list[str] | None = None,
-    include_code: bool = True,
+    include_code: bool | None = None,
     include_docs: bool = True,
 ) -> list[dict]:
     """Sorguyu embed edip Qdrant'ta arar.
@@ -32,7 +45,15 @@ def retrieve(
     haksiz yere eleyebilir). Bunun yerine her collection'dan ayri ayri
     top_k alinip birlestirilir; her biri kendi embedding uzayi icinde
     dogru siralanmis olur.
+
+    include_code=None (varsayilan) oldugunda, sorgu metninde kod/programlama
+    ile ilgili bir ipucu yoksa kod koleksiyonu hic sorgulanmaz - kucuk bir
+    kod koleksiyonu (az sayida dosya) kodla alakasiz her sorguda tum
+    chunk'larini dondurup context'i gereksiz yere doldurabiliyor.
     """
+    if include_code is None:
+        include_code = _looks_code_related(query)
+
     query_filter = _build_filter(source_types)
     hits = []
 

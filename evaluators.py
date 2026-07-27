@@ -30,8 +30,15 @@ except ImportError:
 
 @lru_cache(maxsize=1)
 def _get_embedder():
-    """Semantic similarity icin lokal embedding modelini bir kere yukler."""
-    return SentenceTransformer("all-MiniLM-L6-v2")
+    """Semantic similarity icin lokal embedding modelini bir kere yukler.
+
+    all-MiniLM-L6-v2 yerine cok dilli bir model kullaniliyor - test
+    sorulari/cevaplari Turkce, all-MiniLM-L6-v2 esas olarak Ingilizce
+    STS/NLI verisiyle egitildigi icin Turkce cumleler arasindaki gercek
+    anlam benzerligini guvenilir olcemiyor (anlamca ayni iki cumleye bile
+    dusuk cosine similarity verebiliyor).
+    """
+    return SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
 
 def _tokenize(text: str) -> list[str]:

@@ -1,376 +1,742 @@
 [
   {
     "id": "q1",
-    "question": "Acme Yazilim'in CEO'su kimdir?",
-    "expected_answer": "CEO'su Elif Demir'dir.",
-    "expected_sources": ["sirket_bilgileri.txt"]
+    "question": "Anna Pavlovna Scherer hangi imparatoricenin nedimesi ve gozdesidir?",
+    "expected_answer": "Imparatorice Marya Fedorovna'nin nedimesi ve gozdesidir.",
+    "expected_sources": [
+      "book-war-and-peace-1p.txt"
+    ]
   },
   {
     "id": "q2",
-    "question": "Acme Yazilim hangi yil ve hangi sehirde kuruldu?",
-    "expected_answer": "2015 yilinda Istanbul'da kuruldu.",
-    "expected_sources": ["sirket_bilgileri.txt"]
+    "question": "Anna Pavlovna'nin davetine ilk gelen kisi kimdir ve olay hangi tarihte gecmektedir?",
+    "expected_answer": "Ilk gelen Prens Vasili Kuragin'dir; olay Temmuz 1805'te gecmektedir.",
+    "expected_sources": [
+      "book-war-and-peace-1p.txt"
+    ]
   },
   {
     "id": "q3",
-    "question": "Acme Yazilim'in 2024 yilindaki yillik geliri nedir?",
-    "expected_answer": "58 milyon dolari asmistir.",
-    "expected_sources": ["sirket_bilgileri.txt"]
+    "question": "Ayiklanmis element kayitlarinda Title tipindeki ilk elementin metni nedir?",
+    "expected_answer": "These are a few of my favorite things:",
+    "expected_sources": [
+      "simple.json"
+    ]
   },
   {
     "id": "q4",
-    "question": "Acme Yazilim'in Seri B yatirim turu ne kadardi ve kim liderlik etti?",
-    "expected_answer": "25 milyon dolar, Bosphorus Ventures liderliginde.",
-    "expected_sources": ["sirket_bilgileri.txt"]
+    "question": "Element kayitlari hangi kaynak dosyadan ayiklanmis ve hangi dil olarak isaretlenmis?",
+    "expected_answer": "simple.docx dosyasindan ayiklanmis ve dili eng olarak isaretlenmis.",
+    "expected_sources": [
+      "simple.json"
+    ]
   },
-
   {
     "id": "q5",
-    "question": "AcmeBooks 3.0 ne zaman yayinlandi ve hangi ozellik eklendi?",
-    "expected_answer": "Ocak 2024'te yayinlandi, yapay zeka destekli fatura tanima eklendi.",
-    "expected_sources": ["urun_notlari.txt"]
+    "question": "Pi degeri kac olarak tanimlanmis?",
+    "expected_answer": "3.14159",
+    "expected_sources": [
+      "simple.yaml"
+    ]
   },
   {
     "id": "q6",
-    "question": "AcmeBooks'un fiyatlandirma paketleri nelerdir?",
-    "expected_answer": "Starter 29 dolar, Professional 79 dolar, Enterprise ozel fiyatlandirma.",
-    "expected_sources": ["urun_notlari.txt"]
+    "question": "calling-birds listesinde hangi isimler yer aliyor?",
+    "expected_answer": "huey, dewey, louie ve fred.",
+    "expected_sources": [
+      "simple.yaml"
+    ]
   },
   {
     "id": "q7",
-    "question": "AcmePay'in islem basina komisyon orani nedir?",
-    "expected_answer": "Yuzde 1.9 artı 0.30 dolar.",
-    "expected_sources": ["urun_notlari.txt"]
+    "question": "partridges kaydinin konumu (location) ve sayisi nedir?",
+    "expected_answer": "Konumu 'a pear tree', sayisi 1.",
+    "expected_sources": [
+      "simple.yaml"
+    ]
   },
   {
     "id": "q8",
-    "question": "AcmeCRM hangi yil piyasaya surulmustur?",
-    "expected_answer": "2023 yilinda piyasaya surulmustur.",
-    "expected_sources": ["urun_notlari.txt"]
+    "question": "Reminder baslikli XML notu kime ve kimden gonderiliyor?",
+    "expected_answer": "Tove'ye, Jani'den gonderiliyor.",
+    "expected_sources": [
+      "codeblock.md"
+    ]
   },
-
   {
     "id": "q9",
-    "question": "Sifreler icin minimum uzunluk kurali nedir?",
-    "expected_answer": "En az 12 karakter, buyuk/kucuk harf, rakam ve ozel karakter icermeli.",
-    "expected_sources": ["guvenlik_politikasi.txt"]
+    "question": "Kod bloklari hangi iki isaretleme dili icin verilmis?",
+    "expected_answer": "HTML ve XML.",
+    "expected_sources": [
+      "codeblock.md"
+    ]
   },
   {
     "id": "q10",
-    "question": "Yonetici hesaplari icin 2FA ne zamandan beri zorunlu?",
-    "expected_answer": "2023 yilindan itibaren zorunlu.",
-    "expected_sources": ["guvenlik_politikasi.txt"]
+    "question": "Ornek dosyalar arasinda HTML formatinda bir 10-K SEC dosyalamasi hangisidir?",
+    "expected_answer": "example-10k.html adli dosya.",
+    "expected_sources": [
+      "README.rst"
+    ]
   },
   {
     "id": "q11",
-    "question": "Musteri verileri hesap kapatildiktan sonra ne kadar sure saklanir?",
-    "expected_answer": "7 yil boyunca saklanir.",
-    "expected_sources": ["guvenlik_politikasi.txt"]
+    "question": "Stylesheet testi icin hangi iki ornek dosya birlikte kullanilabilir?",
+    "expected_answer": "factbook.xml ve factbook.xsl dosyalari.",
+    "expected_sources": [
+      "README.rst"
+    ]
   },
   {
     "id": "q12",
-    "question": "Bir guvenlik ihlalinde musteriler kac saat icinde bilgilendirilir?",
-    "expected_answer": "72 saat icinde bilgilendirilir.",
-    "expected_sources": ["guvenlik_politikasi.txt"]
+    "question": "Go kodunda ekrana yazdirma icin hangi paket import edilmis?",
+    "expected_answer": "fmt paketi.",
+    "expected_sources": [
+      "fake.go"
+    ]
   },
-
   {
     "id": "q13",
-    "question": "AcmeBooks hangi tarayicilarda calisir?",
-    "expected_answer": "Chrome, Firefox, Edge ve Safari'de calisir.",
-    "expected_sources": ["kullanim_kilavuzu.pdf"]
+    "question": "Go programi calistirildiginda hangi metni yazdirir?",
+    "expected_answer": "Hello Go!",
+    "expected_sources": [
+      "fake.go"
+    ]
   },
   {
     "id": "q14",
-    "question": "Yeni fatura olusturmak icin klavye kisayolu nedir?",
-    "expected_answer": "Ctrl+N kisayolu kullanilir.",
-    "expected_sources": ["kullanim_kilavuzu.pdf"]
+    "question": "Standart logging modulune eklenen ozel log seviyesinin adi ve sayisal degeri nedir?",
+    "expected_answer": "Adi DETAIL, sayisal degeri 15.",
+    "expected_sources": [
+      "logger.py"
+    ]
   },
   {
     "id": "q15",
-    "question": "AcmeBooks'ta kac farkli odeme yontemiyle odeme alinabilir?",
-    "expected_answer": "3 yontemle: kredi karti, banka havalesi, QR kod.",
-    "expected_sources": ["kullanim_kilavuzu.pdf"]
+    "question": "Kodda hangi iki logger nesnesi olusturuluyor?",
+    "expected_answer": "'unstructured' ve 'unstructured.trace' adli iki logger.",
+    "expected_sources": [
+      "logger.py"
+    ]
   },
   {
     "id": "q16",
-    "question": "AcmeBooks icin onerilen minimum ekran cozunurlugu nedir?",
-    "expected_answer": "1280x720.",
-    "expected_sources": ["kullanim_kilavuzu.pdf"]
+    "question": "detail fonksiyonu logging.Logger sinifina nasil ekleniyor?",
+    "expected_answer": "logging.Logger.detail = detail seklinde sinifa dogrudan atanarak ekleniyor.",
+    "expected_sources": [
+      "logger.py"
+    ]
   },
-
   {
     "id": "q17",
-    "question": "SLA'ya gore Professional ve Enterprise paketlerinde uptime taahhudu nedir?",
-    "expected_answer": "Yuzde 99.9 calisma suresi taahhut edilir.",
-    "expected_sources": ["sla_sozlesmesi.pdf"]
+    "question": "Tek bir kelimeden olusan bir belge var; bu kelime nedir?",
+    "expected_answer": "wombat",
+    "expected_sources": [
+      "file_we_dont_want_imported"
+    ]
   },
   {
     "id": "q18",
-    "question": "SLA'ya gore P1 (kritik) onceligin yanit suresi nedir?",
-    "expected_answer": "1 saat.",
-    "expected_sources": ["sla_sozlesmesi.pdf"]
+    "question": "Icinde yalnizca 'wombat' kelimesi gecen belgenin adi nedir?",
+    "expected_answer": "file_we_dont_want_imported adli uzantisiz dosya.",
+    "expected_sources": [
+      "file_we_dont_want_imported"
+    ]
   },
   {
     "id": "q19",
-    "question": "SLA'ya gore P2 (yuksek) onceligin yanit suresi nedir?",
-    "expected_answer": "4 saat.",
-    "expected_sources": ["sla_sozlesmesi.pdf"]
+    "question": "Stanley Cups tablosunda hangi takimlar listeleniyor?",
+    "expected_answer": "Blues (STL), Flyers (PHI) ve Maple Leafs (TOR). Bazi varyantlarda TOR sehrine ait dorduncu bir emoji isimli satir daha bulunuyor.",
+    "expected_sources": [
+      "stanley-cups.csv",
+      "stanley-cups.tsv",
+      "stanley-cups-with-emoji.csv",
+      "stanley-cups-with-emoji.tsv"
+    ]
   },
   {
     "id": "q20",
-    "question": "SLA'ya gore bir aydaki maksimum kredi iadesi nedir?",
-    "expected_answer": "Aylik ucretin en fazla yuzde 30'u.",
-    "expected_sources": ["sla_sozlesmesi.pdf"]
+    "question": "En cok Stanley Cup kazanan takim hangisi ve kac kupasi var?",
+    "expected_answer": "Belgeler celisiyor: bir kisminda en yuksek deger Maple Leafs'in 13 kupasi, digerlerinde 15 kupali ek bir satir yer aliyor.",
+    "expected_sources": [
+      "stanley-cups.csv",
+      "stanley-cups.tsv",
+      "stanley-cups-with-emoji.csv",
+      "stanley-cups-with-emoji.tsv"
+    ]
   },
-
   {
     "id": "q21",
-    "question": "2024 yillik raporuna gore net kar ne kadardir?",
-    "expected_answer": "9.4 milyon dolar.",
-    "expected_sources": ["sirket_raporu.pdf"]
+    "question": "Blues takiminin sehri ve kupa sayisi nedir?",
+    "expected_answer": "Sehri STL, kupa sayisi 1. Tum varyantlarda ayni.",
+    "expected_sources": [
+      "stanley-cups.csv",
+      "stanley-cups.tsv"
+    ]
   },
   {
     "id": "q22",
-    "question": "2024 yilinda aktif musteri sayisi kactir?",
-    "expected_answer": "6800.",
-    "expected_sources": ["sirket_raporu.pdf"]
+    "question": "Flyers ile Maple Leafs arasindaki kupa farki kactir?",
+    "expected_answer": "11 kupa (Flyers 2, Maple Leafs 13).",
+    "expected_sources": [
+      "stanley-cups.csv",
+      "stanley-cups.tsv"
+    ]
   },
   {
     "id": "q23",
-    "question": "2025 icin hedeflenen aktif musteri sayisi kactir?",
-    "expected_answer": "10.000.",
-    "expected_sources": ["sirket_raporu.pdf"]
+    "question": "Insan Haklari Evrensel Beyannamesi'nin birinci maddesi ne soyluyor?",
+    "expected_answer": "Tum insanlarin ozgur, onur ve haklar bakimindan esit dogdugunu; akil ve vicdan sahibi olduklarini ve birbirlerine kardeslik ruhuyla davranmalari gerektigini soyluyor.",
+    "expected_sources": [
+      "eng_spa_mult.txt",
+      "eng_spa_mult.md",
+      "eng_spa_mult.org",
+      "eng_spa_mult.rst",
+      "eng_spa_mult.html",
+      "eng_spa_mult.xml",
+      "eng_spa.txt",
+      "eng_afr_spa.txt"
+    ]
   },
   {
     "id": "q24",
-    "question": "2025 icin hangi yeni pazara girme hedefi var?",
-    "expected_answer": "Fransa pazarina girme hedefi var.",
-    "expected_sources": ["sirket_raporu.pdf"]
+    "question": "Bu madde Ispanyolca olarak nasil ifade edilmis?",
+    "expected_answer": "Todos los seres humanos nacen libres e iguales en dignidad y derechos y, dotados como estan de razon y conciencia, deben comportarse fraternalmente los unos con los otros.",
+    "expected_sources": [
+      "eng_spa_mult.txt",
+      "eng_spa.txt",
+      "eng_afr_spa.txt"
+    ]
   },
-
   {
     "id": "q25",
-    "question": "Ilk yil bir calisanin ucretli yillik izin hakki kac gundur?",
-    "expected_answer": "14 gun.",
-    "expected_sources": ["ik_politikasi.docx"]
+    "question": "Maddenin Afrikaans cevirisi hangi belgede yer aliyor?",
+    "expected_answer": "eng_afr_spa.txt dosyasinda; bu dosya Ingilizce ve Ispanyolca'nin yaninda Afrikaans cevirisini de iceriyor.",
+    "expected_sources": [
+      "eng_afr_spa.txt"
+    ]
   },
   {
     "id": "q26",
-    "question": "5 yil sonra ucretli yillik izin hakki kac gune cikar?",
-    "expected_answer": "20 gune cikar.",
-    "expected_sources": ["ik_politikasi.docx"]
+    "question": "Birinci maddenin tum dillerdeki derlemesi kime ait ve hangi yillari kapsayan bir telif hakki tasiyor?",
+    "expected_answer": "Insan Haklari Yuksek Komiserligi Ofisi'ne (OHCHR) ait; telif hakki 1996-2009 yillarini kapsiyor.",
+    "expected_sources": [
+      "UDHR_first_article_all.txt"
+    ]
   },
   {
     "id": "q27",
-    "question": "Hibrit calisma politikasina gore haftada en az kac gun ofiste olunmali?",
-    "expected_answer": "En az 2 gun.",
-    "expected_sources": ["ik_politikasi.docx"]
+    "question": "Abkhaz ve Aceh dilleri birinci maddenin cevirileri arasinda yer aliyor mu?",
+    "expected_answer": "Evet, ikisi de atum diller derlemesinde yer aliyor.",
+    "expected_sources": [
+      "UDHR_first_article_all.txt"
+    ]
   },
   {
     "id": "q28",
-    "question": "Dogum izninde annelere ve babalara kac gun izin verilir?",
-    "expected_answer": "Annelere 16 hafta, babalara 5 gun.",
-    "expected_sources": ["ik_politikasi.docx"]
+    "question": "Favori seyler olarak hangi maddeler sayiliyor?",
+    "expected_answer": "Parrots ve Hockey.",
+    "expected_sources": [
+      "simple.json",
+      "simple.ndjson"
+    ]
   },
-
   {
     "id": "q29",
-    "question": "Acme API'sinin temel adresi (base URL) nedir?",
-    "expected_answer": "https://api.acmeyazilim.com/v1",
-    "expected_sources": ["api_rehberi.docx"]
+    "question": "Ayiklanmis element kayitlari hangi kaynak dosyadan uretilmis?",
+    "expected_answer": "simple.docx dosyasindan uretilmis.",
+    "expected_sources": [
+      "simple.json",
+      "simple.ndjson"
+    ]
   },
   {
     "id": "q30",
-    "question": "Acme API'sinde kimlik dogrulama hangi yontemlerle yapilir?",
-    "expected_answer": "X-Acme-Key header'i veya OAuth2 client_credentials ile.",
-    "expected_sources": ["api_rehberi.docx"]
+    "question": "Ayiklanmis kayitlarda hangi sehir ve posta kodu geciyor?",
+    "expected_answer": "DOYLESTOWN, PA 18901.",
+    "expected_sources": [
+      "simple.json",
+      "simple.ndjson"
+    ]
   },
   {
     "id": "q31",
-    "question": "Acme API'sinin dakikalik istek limiti nedir?",
-    "expected_answer": "Dakikada 120 istek.",
-    "expected_sources": ["api_rehberi.docx"]
+    "question": "Iwan Roberts hangi tarihte ve nerede dogdu?",
+    "expected_answer": "26 Haziran 1968'de Wales'in Bangor sehrinde (Gwynedd) dogdu.",
+    "expected_sources": [
+      "norwich-city.txt"
+    ]
   },
   {
     "id": "q32",
-    "question": "Acme API'sinde hangi webhook olaylarina ornek verilebilir?",
-    "expected_answer": "invoice.created ve payment.completed.",
-    "expected_sources": ["api_rehberi.docx"]
+    "question": "Norwich City formasiyla kac maca cikti ve kac gol atti?",
+    "expected_answer": "1997-2004 arasinda 278 macta 84 gol atti.",
+    "expected_sources": [
+      "norwich-city.txt"
+    ]
   },
-
   {
     "id": "q33",
-    "question": "Abonelik iptali ne zaman gecerli olur?",
-    "expected_answer": "Mevcut fatura doneminin sonunda gecerli olur.",
-    "expected_sources": ["sss.docx"]
+    "question": "Wales milli takiminda kac kez forma giydi ve kac gol atti?",
+    "expected_answer": "1989-2001 arasinda 15 kez forma giydi, hic gol atmadi.",
+    "expected_sources": [
+      "norwich-city.txt"
+    ]
   },
   {
     "id": "q34",
-    "question": "Iade politikasina gore ilk kac gun icinde tam iade yapilir?",
-    "expected_answer": "Ilk 14 gun icinde.",
-    "expected_sources": ["sss.docx"]
+    "question": "Yazdigi kitabin adi nedir ve hangi yil yayimlandi?",
+    "expected_answer": "'All I Want for Christmas ...' adli kitap 2004'te yayimlandi; adi disindaki gorunumune yapilan bir gonderme.",
+    "expected_sources": [
+      "norwich-city.txt"
+    ]
   },
   {
     "id": "q35",
-    "question": "Telefon destegi hangi pakette sunulur?",
-    "expected_answer": "Sadece Enterprise pakette.",
-    "expected_sources": ["sss.docx"]
+    "question": "Anna Pavlovna Scherer hangi imparatoricenin nedimesi ve gozdesidir?",
+    "expected_answer": "Imparatorice Marya Fedorovna'nin nedimesi ve gozdesidir.",
+    "expected_sources": [
+      "book-war-and-peace-1p.txt"
+    ]
   },
   {
     "id": "q36",
-    "question": "Ucretsiz deneme suresi kac gundur?",
-    "expected_answer": "14 gun.",
-    "expected_sources": ["sss.docx"]
+    "question": "Davete ilk gelen konuk kimdir ve olay hangi ay ve yilda gecmektedir?",
+    "expected_answer": "Ilk gelen Prens Vasili Kuragin'dir; olay Temmuz 1805'te gecmektedir.",
+    "expected_sources": [
+      "book-war-and-peace-1p.txt"
+    ]
   },
-
   {
     "id": "q37",
-    "question": "fatura_hesaplama.py'de DEFAULT_VAT_RATE degeri kactir?",
-    "expected_answer": "0.20 (yuzde 20).",
-    "expected_sources": ["fatura_hesaplama.py"]
+    "question": "Ev sahibi hangi rahatsizliktan muzdarip ve bu kelime neden dikkat cekici?",
+    "expected_answer": "La grippe'ten muzdarip; grippe o donemde St. Petersburg'da yeni bir kelimeydi ve yalnizca elit kesim tarafindan kullaniliyordu.",
+    "expected_sources": [
+      "book-war-and-peace-1p.txt"
+    ]
   },
   {
     "id": "q38",
-    "question": "calculate_vat fonksiyonu ne hesaplar?",
-    "expected_answer": "Verilen tutar uzerinden KDV miktarini hesaplar.",
-    "expected_sources": ["fatura_hesaplama.py"]
+    "question": "Davetiyeler hangi dilde yazilmis ve konuklar hangi saatler arasinda bekleniyor?",
+    "expected_answer": "Fransizca yazilmis; konuklar aksam 7 ile 10 arasinda bekleniyor.",
+    "expected_sources": [
+      "book-war-and-peace-1p.txt"
+    ]
   },
   {
     "id": "q39",
-    "question": "apply_discount fonksiyonu ne yapar?",
-    "expected_answer": "Tutara yuzdesel indirim uygular.",
-    "expected_sources": ["fatura_hesaplama.py"]
+    "question": "Kamu gorevlilerinin hizmet sunumunu tanimlayan kac kavram sayiliyor ve bunlar nelerdir?",
+    "expected_answer": "Bes kavram: etkin (effectively), verimli (efficiently), ekonomik (economically), etik (ethically) ve hakkaniyetli (equitably).",
+    "expected_sources": [
+      "Performance-Audit-Discussion.pdf.txt"
+    ]
   },
   {
     "id": "q40",
-    "question": "generate_invoice_number fonksiyonu hangi formatta fatura numarasi uretir?",
-    "expected_answer": "AB-<musteri_id>-<6 haneli sira no> formatinda.",
-    "expected_sources": ["fatura_hesaplama.py"]
+    "question": "Bu tartisma metni GAGAS'i degistiriyor mu ve baglayici gereklilik iceriyor mu?",
+    "expected_answer": "Hayir; gereklilik icermiyor, GAGAS'i degistirmiyor ve yorumlayici rehber sayilmiyor.",
+    "expected_sources": [
+      "Performance-Audit-Discussion.pdf.txt"
+    ]
   },
-
   {
     "id": "q41",
-    "question": "odeme_isleme.c'de TRANSACTION_FEE_PERCENT degeri kactir?",
-    "expected_answer": "1.9",
-    "expected_sources": ["odeme_isleme.c"]
+    "question": "Kamu kaynaklarinin kullanimina iliskin hesap verebilirlik kavrami hangi paragrafta ele aliniyor?",
+    "expected_answer": "Paragraf 1.02'de ele aliniyor.",
+    "expected_sources": [
+      "Performance-Audit-Discussion.pdf.txt"
+    ]
   },
   {
     "id": "q42",
-    "question": "odeme_isleme.c'de TRANSACTION_FEE_FIXED_CENTS degeri kactir?",
-    "expected_answer": "30",
-    "expected_sources": ["odeme_isleme.c"]
+    "question": "Bu tartisma kimlere, hangi konuda yardimci olmak icin hazirlanmis?",
+    "expected_answer": "GAGAS'a uygun performans denetimleri yurutup denetim hedefleri gelistiren denetcilere, kavramlari anlayip uygulamalarinda yardimci olmak icin hazirlanmis.",
+    "expected_sources": [
+      "Performance-Audit-Discussion.pdf.txt"
+    ]
   },
   {
     "id": "q43",
-    "question": "calculate_transaction_fee_cents fonksiyonu ne hesaplar?",
-    "expected_answer": "Islem tutari uzerinden AcmePay komisyonunu hesaplar.",
-    "expected_sources": ["odeme_isleme.c"]
+    "question": "Bu SEC dosyalamasi hangi sirkete ait ve sirket hangi eyalette kurulmus?",
+    "expected_answer": "Galaxy Gaming, Inc.'e ait; Nevada'da kurulmus.",
+    "expected_sources": [
+      "example-10k-1p.html"
+    ]
   },
   {
     "id": "q44",
-    "question": "is_supported_payment_method fonksiyonuna gore hangi odeme yontemleri destekleniyor?",
-    "expected_answer": "credit_card, bank_transfer ve qr_code.",
-    "expected_sources": ["odeme_isleme.c"]
+    "question": "Sirketin hisse islem sembolu nedir ve hangi borsada islem goruyor?",
+    "expected_answer": "Sembolu GLXZ; OTCQB pazarinda islem goruyor.",
+    "expected_sources": [
+      "example-10k-1p.html"
+    ]
   },
-
   {
     "id": "q45",
-    "question": "musteri_dogrulama.js'deki validateEmail fonksiyonu ne kontrol eder?",
-    "expected_answer": "E-posta adresinin basit formatinin gecerli olup olmadigini kontrol eder.",
-    "expected_sources": ["musteri_dogrulama.js"]
+    "question": "Sirketin merkez adresi nedir?",
+    "expected_answer": "6480 Cameron Street Ste. 305, Las Vegas, NV 89118.",
+    "expected_sources": [
+      "example-10k-1p.html"
+    ]
   },
   {
     "id": "q46",
-    "question": "loyaltyTier fonksiyonuna gore 5000 dolar ve uzeri harcayan musteri hangi seviyededir?",
-    "expected_answer": "platinum seviyesindedir.",
-    "expected_sources": ["musteri_dogrulama.js"]
+    "question": "Kayitli telefon numarasi nedir?",
+    "expected_answer": "(702) 939-3254",
+    "expected_sources": [
+      "example-10k-1p.html"
+    ]
   },
   {
     "id": "q47",
-    "question": "loyaltyTier fonksiyonuna gore 1000 dolarin altinda harcayan musteri hangi seviyededir?",
-    "expected_answer": "standard seviyesindedir.",
-    "expected_sources": ["musteri_dogrulama.js"]
+    "question": "SNB22-3 kalitesi hangi standart kapsaminda tanimlanmis?",
+    "expected_answer": "JIS G 4108 standardi kapsaminda; ozel kullanim baglanti malzemeleri icin alasimli celik cubuklar.",
+    "expected_sources": [
+      "example-steelJIS-datasheet.html"
+    ]
   },
   {
     "id": "q48",
-    "question": "loyaltyTier fonksiyonunda gold seviyesi hangi harcama araligina karsilik gelir?",
-    "expected_answer": "1000 ile 5000 dolar arasi.",
-    "expected_sources": ["musteri_dogrulama.js"]
+    "question": "SNB22-3'un krom ve molibden oranlari nedir?",
+    "expected_answer": "Krom 0.75-1.2%, molibden 0.15-0.25%.",
+    "expected_sources": [
+      "example-steelJIS-datasheet.html"
+    ]
   },
-
   {
     "id": "q49",
-    "question": "app_config.yaml'a gore oturum (session) zaman asimi kac dakikadir?",
-    "expected_answer": "30 dakika.",
-    "expected_sources": ["app_config.yaml"]
+    "question": "SNB22-3 cubuklarinin akma dayanimi ve cekme dayanimi kactir?",
+    "expected_answer": "Akma dayanimi 890 N/mm2, cekme dayanimi 1000 N/mm2; uzama 12%, kesit daralmasi 40%.",
+    "expected_sources": [
+      "example-steelJIS-datasheet.html"
+    ]
   },
   {
     "id": "q50",
-    "question": "app_config.yaml'a gore maksimum dosya yukleme boyutu nedir?",
-    "expected_answer": "25 MB.",
-    "expected_sources": ["app_config.yaml"]
+    "question": "Bu celik hangi urunlerin imalatinda kullaniliyor?",
+    "expected_answer": "Nukleer reaktorler ve diger ozel kullanimlar icin civata, saplama, pul ve somun imalatinda kullaniliyor.",
+    "expected_sources": [
+      "example-steelJIS-datasheet.html"
+    ]
   },
   {
     "id": "q51",
-    "question": "app_config.yaml'a gore dakikalik istek limiti nedir?",
-    "expected_answer": "120 istek.",
-    "expected_sources": ["app_config.yaml"]
+    "question": "Yeni fikir edinmenin yolu ne olarak tarif ediliyor?",
+    "expected_answer": "Anomalileri fark etmek: garip, eksik veya bozuk gorunen seyleri sormak.",
+    "expected_sources": [
+      "ideas-page.html"
+    ]
   },
   {
     "id": "q52",
-    "question": "app_config.yaml'a gore varsayilan dil (locale) nedir?",
-    "expected_answer": "tr-TR.",
-    "expected_sources": ["app_config.yaml"]
+    "question": "Anomalileri aramak icin en iyi yer neresi olarak gosteriliyor?",
+    "expected_answer": "Bilginin sinirlari, yani arastirmanin en on cephesi. Gunluk yasamda da gorulebilir ama en iyi yer sinirlar.",
+    "expected_sources": [
+      "ideas-page.html"
+    ]
   },
-
   {
     "id": "q53",
-    "question": "fiyatlandirma.json'a gore odeme ne zaman hesaba gecer (payout schedule)?",
-    "expected_answer": "T+2 is gunu sonra.",
-    "expected_sources": ["fiyatlandirma.json"]
+    "question": "Bilginin nasil buyudugu hangi benzetmeyle anlatiliyor?",
+    "expected_answer": "Fraktal olarak buyudugu soyleniyor: uzaktan kenarlari duzgun gorunur, yakinlasinca bosluklarla dolu oldugu anlasilir.",
+    "expected_sources": [
+      "ideas-page.html"
+    ]
   },
   {
     "id": "q54",
-    "question": "fiyatlandirma.json'a gore minimum odeme cekim tutari nedir?",
-    "expected_answer": "25 dolar.",
-    "expected_sources": ["fiyatlandirma.json"]
+    "question": "Metnin yazilmasina ne vesile oldu ve hangi tarihte yazildi?",
+    "expected_answer": "Ocak 2023'te yazildi; birisi yazarin denemelerini bir GPT modeline verip iyi fikirlerin nereden geldigini sormus, yazar da kendi cevabini yazmaya karar vermis.",
+    "expected_sources": [
+      "ideas-page.html"
+    ]
   },
   {
     "id": "q55",
-    "question": "fiyatlandirma.json'a gore growth katmaninin islem ucreti yuzdesi nedir?",
-    "expected_answer": "Yuzde 1.7.",
-    "expected_sources": ["fiyatlandirma.json"]
+    "question": "USA PATRIOT Act hangi kanun numarasiyla ve hangi kongre doneminde yururluge girdi?",
+    "expected_answer": "Public Law 107-56 numarasiyla, 107. Kongre doneminde.",
+    "expected_sources": [
+      "fake-html-pre.htm"
+    ]
   },
   {
     "id": "q56",
-    "question": "fiyatlandirma.json'a gore scale katmaninin islem ucreti yuzdesi nedir?",
-    "expected_answer": "Yuzde 1.5.",
-    "expected_sources": ["fiyatlandirma.json"]
+    "question": "Kanun hangi tarihte kabul edildi ve tasari numarasi nedir?",
+    "expected_answer": "26 Ekim 2001'de kabul edildi; tasari numarasi H.R. 3162.",
+    "expected_sources": [
+      "fake-html-pre.htm"
+    ]
   },
-
   {
     "id": "q57",
-    "question": "ozellik_bayraklari.json'a gore multi_currency ozelligi aktif mi?",
-    "expected_answer": "Hayir, aktif degil (false).",
-    "expected_sources": ["ozellik_bayraklari.json"]
+    "question": "PATRIOT kisaltmasinin acilimi nedir?",
+    "expected_answer": "Uniting and Strengthening America by Providing Appropriate Tools Required to Intercept and Obstruct Terrorism.",
+    "expected_sources": [
+      "fake-html-pre.htm"
+    ]
   },
   {
     "id": "q58",
-    "question": "ozellik_bayraklari.json'a gore qr_code_payment ozelligi aktif mi?",
-    "expected_answer": "Evet, aktif (true).",
-    "expected_sources": ["ozellik_bayraklari.json"]
+    "question": "Kanunun beyan edilen amaci nedir?",
+    "expected_answer": "ABD'de ve dunyada terorist eylemleri caydirmak ve cezalandirmak, kolluk kuvvetlerinin sorusturma araclarini guclendirmek ve benzeri amaclar.",
+    "expected_sources": [
+      "fake-html-pre.htm"
+    ]
   },
   {
     "id": "q59",
-    "question": "ozellik_bayraklari.json'daki beta_features listesinde neler var?",
-    "expected_answer": "multi_currency ve advanced_reporting.",
-    "expected_sources": ["ozellik_bayraklari.json"]
+    "question": "Ulke kayitlarinda kac ulke var ve bunlar hangileri?",
+    "expected_answer": "Dort ulke: United States, Canada, France ve Trinidad & Tobago.",
+    "expected_sources": [
+      "factbook.xml"
+    ]
   },
   {
     "id": "q60",
-    "question": "ozellik_bayraklari.json'a gore ai_invoice_recognition ozelligi aktif mi?",
-    "expected_answer": "Evet, aktif (true).",
-    "expected_sources": ["ozellik_bayraklari.json"]
+    "question": "Fransa'nin lideri ve sporu nedir?",
+    "expected_answer": "Lideri Emmanuel Macron, sporu Soccer.",
+    "expected_sources": [
+      "factbook.xml"
+    ]
+  },
+  {
+    "id": "q61",
+    "question": "Baskenti Washington, DC olan ulkenin sporu nedir?",
+    "expected_answer": "Baseball.",
+    "expected_sources": [
+      "factbook.xml"
+    ]
+  },
+  {
+    "id": "q62",
+    "question": "Lideri Keith Rowley olan ulkenin baskenti ve sporu nedir?",
+    "expected_answer": "Baskenti Port of Spain, sporu Track & Field.",
+    "expected_sources": [
+      "factbook.xml"
+    ]
+  },
+  {
+    "id": "q63",
+    "question": "Stylesheet hangi kolonlari iceren bir tablo uretiyor?",
+    "expected_answer": "Country, Capital, Leader ve Sport kolonlarini.",
+    "expected_sources": [
+      "factbook.xsl"
+    ]
+  },
+  {
+    "id": "q64",
+    "question": "Uretilen HTML sayfasinin basligi nedir?",
+    "expected_answer": "World Factbook.",
+    "expected_sources": [
+      "factbook.xsl"
+    ]
+  },
+  {
+    "id": "q65",
+    "question": "Tablo baslik satirinin arka plan rengi hangi renk kodu ile verilmis?",
+    "expected_answer": "#9acd32",
+    "expected_sources": [
+      "factbook.xsl"
+    ]
+  },
+  {
+    "id": "q66",
+    "question": "Stylesheet hangi dugum uzerinde dongu kuruyor?",
+    "expected_answer": "factbook/country dugumleri uzerinde xsl:for-each ile dongu kuruyor.",
+    "expected_sources": [
+      "factbook.xsl"
+    ]
+  },
+  {
+    "id": "q67",
+    "question": "Standart logging modulune eklenen ozel log seviyesinin adi ve sayisal degeri nedir?",
+    "expected_answer": "Adi DETAIL, sayisal degeri 15.",
+    "expected_sources": [
+      "logger.py"
+    ]
+  },
+  {
+    "id": "q68",
+    "question": "Kodda hangi iki logger nesnesi olusturuluyor?",
+    "expected_answer": "'unstructured' ve 'unstructured.trace' adli iki logger.",
+    "expected_sources": [
+      "logger.py"
+    ]
+  },
+  {
+    "id": "q69",
+    "question": "Yeni seviyenin adi logging sistemine nasil kaydediliyor?",
+    "expected_answer": "logging.addLevelName(DETAIL, 'DETAIL') cagrisiyla kaydediliyor.",
+    "expected_sources": [
+      "logger.py"
+    ]
+  },
+  {
+    "id": "q70",
+    "question": "detail metodu mesaji kaydetmeden once hangi kontrolu yapiyor?",
+    "expected_answer": "self.isEnabledFor(DETAIL) ile seviyenin etkin olup olmadigini kontrol ediyor, ardindan self._log cagiriyor.",
+    "expected_sources": [
+      "logger.py"
+    ]
+  },
+  {
+    "id": "q71",
+    "question": "Ayiklanmis element kayitlarinda Title tipindeki ilk elementin metni nedir?",
+    "expected_answer": "These are a few of my favorite things:",
+    "expected_sources": [
+      "simple.json"
+    ]
+  },
+  {
+    "id": "q72",
+    "question": "Kayitlar hangi kaynak dosyadan uretilmis ve dil olarak ne isaretlenmis?",
+    "expected_answer": "simple.docx dosyasindan uretilmis, dil eng olarak isaretlenmis.",
+    "expected_sources": [
+      "simple.json"
+    ]
+  },
+  {
+    "id": "q73",
+    "question": "Liste maddesi olarak hangi iki oge yer aliyor?",
+    "expected_answer": "Parrots ve Hockey.",
+    "expected_sources": [
+      "simple.json"
+    ]
+  },
+  {
+    "id": "q74",
+    "question": "Kayitlarda hangi sehir, eyalet ve posta kodu geciyor?",
+    "expected_answer": "DOYLESTOWN, PA 18901.",
+    "expected_sources": [
+      "simple.json"
+    ]
+  },
+  {
+    "id": "q75",
+    "question": "Pi degeri kac olarak tanimlanmis?",
+    "expected_answer": "3.14159",
+    "expected_sources": [
+      "simple.yaml"
+    ]
+  },
+  {
+    "id": "q76",
+    "question": "calling-birds listesinde hangi isimler yer aliyor?",
+    "expected_answer": "huey, dewey, louie ve fred.",
+    "expected_sources": [
+      "simple.yaml"
+    ]
+  },
+  {
+    "id": "q77",
+    "question": "xmas-fifth-day altinda golden-rings ve french-hens degerleri kactir?",
+    "expected_answer": "golden-rings 5, french-hens 3.",
+    "expected_sources": [
+      "simple.yaml"
+    ]
+  },
+  {
+    "id": "q78",
+    "question": "partridges kaydinin sayisi ve konumu nedir?",
+    "expected_answer": "Sayisi 1, konumu 'a pear tree'.",
+    "expected_sources": [
+      "simple.yaml"
+    ]
+  },
+  {
+    "id": "q79",
+    "question": "Ornek dosyalar arasinda HTML formatinda bir 10-K SEC dosyalamasi hangisi?",
+    "expected_answer": "example-10k.html adli dosya.",
+    "expected_sources": [
+      "README.rst"
+    ]
+  },
+  {
+    "id": "q80",
+    "question": "Stylesheet testi icin hangi iki ornek dosya birlikte kullanilabilir?",
+    "expected_answer": "factbook.xml ve factbook.xsl.",
+    "expected_sources": [
+      "README.rst"
+    ]
+  },
+  {
+    "id": "q81",
+    "question": "layout-parser-paper.pdf hangi belgenin kopyasi?",
+    "expected_answer": "Layout parser makalesinin PDF kopyasi.",
+    "expected_sources": [
+      "README.rst"
+    ]
+  },
+  {
+    "id": "q82",
+    "question": "XBRL formatinda ornek 10-K cekilirken curl istegine neden user agent eklenmesi gerekiyor?",
+    "expected_answer": "Header'da user agent tanimli olmadigi takdirde SEC sitesi istegi reddediyor.",
+    "expected_sources": [
+      "README.rst"
+    ]
+  },
+  {
+    "id": "q83",
+    "question": "HTML orneginde sayfa basligi (title) ne olarak verilmis?",
+    "expected_answer": "Sample HTML.",
+    "expected_sources": [
+      "codeblock.md"
+    ]
+  },
+  {
+    "id": "q84",
+    "question": "HTML orneginin govdesinde hangi baslik ve paragraf yer aliyor?",
+    "expected_answer": "h1 basligi 'Hello, World!', paragraf 'This is a simple HTML example.'",
+    "expected_sources": [
+      "codeblock.md"
+    ]
+  },
+  {
+    "id": "q85",
+    "question": "XML notu kime, kimden gonderiliyor ve basligi nedir?",
+    "expected_answer": "Tove'ye, Jani'den; basligi Reminder.",
+    "expected_sources": [
+      "codeblock.md"
+    ]
+  },
+  {
+    "id": "q86",
+    "question": "XML notunun govdesinde ne yaziyor?",
+    "expected_answer": "Don't forget me this weekend!",
+    "expected_sources": [
+      "codeblock.md"
+    ]
+  },
+  {
+    "id": "q87",
+    "question": "Kupa tablosunda hangi takimlar listeleniyor?",
+    "expected_answer": "Blues, Flyers ve Maple Leafs.",
+    "expected_sources": [
+      "stanley-cups.csv"
+    ]
+  },
+  {
+    "id": "q88",
+    "question": "Maple Leafs kac kupa kazanmis ve hangi sehirle iliskilendirilmis?",
+    "expected_answer": "13 kupa; TOR (Toronto) ile iliskilendirilmis.",
+    "expected_sources": [
+      "stanley-cups.csv"
+    ]
+  },
+  {
+    "id": "q89",
+    "question": "En az kupasi olan takim hangisi ve kac kupasi var?",
+    "expected_answer": "Blues, 1 kupa.",
+    "expected_sources": [
+      "stanley-cups.csv"
+    ]
+  },
+  {
+    "id": "q90",
+    "question": "Tablonun kolon basliklari nedir?",
+    "expected_answer": "Team, Location ve Stanley Cups.",
+    "expected_sources": [
+      "stanley-cups.csv"
+    ]
   }
 ]
