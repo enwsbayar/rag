@@ -1,4 +1,4 @@
-# Denenecekler - Model/Yontem Onerileri
+*# Denenecekler - Model/Yontem Onerileri
 
 Bu dosya, RAG pipeline'inin her asamasi icin su ana kadar denediklerimizi ve
 denenmemis alternatifleri listeler. Detayli akis/metodoloji icin
