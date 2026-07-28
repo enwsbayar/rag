@@ -207,3 +207,26 @@ Yapilacaklar:
 4. Kullanicidan onay al, `.env` + `run_name`'i guncelle, calistirmayi
    kullaniciya birak.
 5. Sonuc gelince tabloyu guncelle, karsilastir, bir sonraki adimi oner.
+
+OLLAMA_HOST=http://localhost:11434
+OLLAMA_EMBED_HOST=http://localhost:11434
+OLLAMA_LLM_HOST=http://localhost:11434
+QDRANT_HOST=localhost
+QDRANT_PORT=6333
+
+CODE_EMBED_MODEL=all-minilm
+DOC_EMBED_MODEL=snowflake-arctic-embed
+LLM_MODEL=qwen2.5:7b
+
+CODE_COLLECTION=code_chunks
+DOC_COLLECTION=doc_chunks_arctic_semantic
+
+TEXT_CHUNK_SIZE=800
+TEXT_CHUNK_OVERLAP=100
+CODE_CHUNK_MAX_LINES=200
+CONFIG_INLINE_MAX_CHARS=1500
+
+TEXT_CHUNKING_METHOD=semantic
+SEMANTIC_CHUNK_SIMILARITY_THRESHOLD=0.5
+
+TOP_K=5
