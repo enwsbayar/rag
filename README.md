@@ -6,6 +6,12 @@ The harness feeds a fixed set of documents and questions to any RAG pipeline. It
 
 The RAG under test (`rag-platform/`) later became the retrieval layer of [ai-code-platform](https://github.com/enwsbayar/ai-code-platform).
 
+<p align="center">
+  <img src="docs/runs.png" alt="Retrieval and answer accuracy over eight runs. Retrieval jumps from 23% to 86% with bge-m3, answers from 30% to 80% with a 7B model" width="820">
+</p>
+
+Two changes did most of the work. Better embeddings found the right file, then a bigger model gave the right answer. The last two runs were more complex and scored lower. (Runs 1 to 4 used an older similarity model for answers, see [Results](#results).)
+
 ## How it works
 
 ```
